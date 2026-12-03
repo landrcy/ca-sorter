@@ -89,7 +89,7 @@ function init() {
   renderLandingHouses();
   renderCodexModal();
   buildConstellationNodes();
-  preloadQuestionArtwork();
+  preloadTrial(0);
   bindEvents();
   setupIDCardTilt();
 }
@@ -190,19 +190,20 @@ function startQuiz() {
   switchView('quiz');
 }
 
-function preloadQuestionArtwork() {
-  QUESTIONS.forEach((q) => {
-    q.options.forEach((opt) => {
-      if (opt.image) {
-        const img = new Image();
-        img.src = opt.image;
-      }
-    });
+function preloadTrial(index) {
+  const q = QUESTIONS[index];
+  if (!q) return;
+  q.options.forEach((opt) => {
+    if (opt.image) {
+      const img = new Image();
+      img.src = opt.image;
+    }
   });
 }
 
 function renderQuestion(index) {
   const q = QUESTIONS[index];
+  preloadTrial(index + 1);
   els.qChapter.textContent = `${q.chapter}  ·  ${index + 1} of ${QUESTIONS.length}`;
   els.qTitle.textContent = q.title;
   els.qScenario.textContent = q.prompt;
