@@ -90,8 +90,8 @@
         <p class="eyebrow">The College Academy at Broward College · Est. 2002</p>
         <h1 id="hero-heading" class="hero-title">The CA Sorter</h1>
         <p class="hero-subtitle">
-          Twelve campus trials. Four ancient orders of Building 5 &amp; Building 47.
-          Step forward, scholar, and let the Sorter read the rhythm of your ambition.
+          Seven visual trials. Four ancient orders of Building 5 &amp; Building 47.
+          Step forward, scholar, and let the Sorter read your instinct.
         </p>
 
         <!-- Scholar Intake Panel -->
@@ -129,42 +129,51 @@
     </section>
 
     <!-- ================================================================
-         VIEW 2: QUIZ (12 DETAILED CA@BC SCENARIOS)
+         VIEW 2: VISUAL POTTERMORE-STYLE QUIZ STAGE
          ================================================================ -->
     <section id="view-quiz" class="view" aria-live="polite">
-      <div class="quiz-shell">
+      <div class="quiz-shell quiz-visual-shell">
         <div id="constellation-bar" class="constellation-bar" aria-label="Sorting progress">
           <div class="constellation-track">
             <div id="constellation-fill" class="constellation-fill"></div>
           </div>
         </div>
 
-        <article id="question-panel" class="ornate-panel question-panel">
-          <span class="corner-flourish tl" aria-hidden="true"></span>
-          <span class="corner-flourish tr" aria-hidden="true"></span>
-          <span class="corner-flourish bl" aria-hidden="true"></span>
-          <span class="corner-flourish br" aria-hidden="true"></span>
-
-          <div class="question-header">
-            <span id="q-chapter" class="chapter-tag">Chapter I</span>
-            <span id="q-location" class="location-tag">myBC Registration</span>
+        <div id="question-panel" class="visual-quiz-stage">
+          <!-- Reactive Companion Sorting Hat -->
+          <div class="quiz-hat-companion" aria-hidden="true">
+            <svg id="quiz-mini-hat" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 146 C36 128, 164 128, 184 146 C192 154, 152 170, 100 170 C48 170, 8 154, 16 146 Z"
+                    fill="#22152b" stroke="#e6be78" stroke-width="3" />
+              <path d="M46 138 C52 96, 66 54, 98 22 C110 10, 128 24, 122 38 C118 48, 134 58, 140 84 C146 106, 150 124, 154 138 Z"
+                    fill="#22152b" stroke="#e6be78" stroke-width="3" stroke-linejoin="round" />
+              <path d="M48 127 C76 138, 124 138, 152 127 L156 141 C124 152, 76 152, 44 141 Z"
+                    fill="#9e203e" stroke="#e6be78" stroke-width="2" />
+              <rect x="88" y="129" width="24" height="19" rx="4" fill="#180f1e" stroke="#f0d394" stroke-width="2.6" />
+            </svg>
           </div>
 
-          <h2 id="q-title" class="question-title"></h2>
-          <p id="q-scenario" class="question-scenario"></p>
+          <div class="visual-q-head">
+            <span id="q-chapter" class="chapter-tag">Trial I · 1 of 7</span>
+            <h2 id="q-title" class="visual-q-title"></h2>
+            <p id="q-scenario" class="visual-q-prompt"></p>
+          </div>
 
-          <div id="options-list" class="options-list" role="radiogroup" aria-label="Answer choices"></div>
+          <div id="options-list" class="visual-options-wrap" role="radiogroup" aria-label="Answer choices"></div>
 
           <div class="quiz-footer">
             <button id="btn-back" class="btn-back" type="button" disabled>
               <span aria-hidden="true">←</span>
               <span>Previous Trial</span>
             </button>
-            <span class="quiz-hint">The Sorter sees through hesitation</span>
+            <span class="quiz-hint">Trust your first instinct</span>
           </div>
-        </article>
+        </div>
       </div>
     </section>
+
+    <!-- Mystical Transition Veil between Trials -->
+    <div id="transition-veil" class="transition-veil" aria-hidden="true"></div>
 
     <!-- ================================================================
          VIEW 3: DRAMATIC SORTING CEREMONY

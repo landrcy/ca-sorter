@@ -218,405 +218,203 @@ export function getHouseCrestSVG(houseId, className = '') {
 }
 
 /* ==========================================================================
-   12 DETAILED, SCENARIO-DRIVEN CA@BC QUESTIONS
-   Each option weights:
-     houses: { aethelis, bellatrix, corvus, vespera }
-     traits: { intellect, artistry, ambition, empathy, adaptability }
+   7 VISUAL POTTERMORE-STYLE CA@BC QUESTIONS
+   layout: 'split' (2-choice dramatic duel) or 'grid' (4-choice art gallery)
    ========================================================================== */
 export const QUESTIONS = [
   {
-    chapter: 'Chapter I',
-    location: 'myBC Registration · 7:00 AM',
-    title: 'The Fall Schedule Gambit',
-    scenario:
-      'Registration opens for your 15-credit Fall term. Unlike a traditional high school, nobody is handing you a pre-built bell schedule — every time block, professor, and campus gap is yours to design. How do you construct your semester?',
+    chapter: 'Trial I',
+    layout: 'split',
+    title: 'Dawn or Midnight?',
+    prompt: 'When does your mind truly come alive at CA?',
     options: [
       {
-        lead: 'Optimize like an algorithm.',
-        sub: 'Spreadsheet of RateMyProfessors data, back-to-back STEM blocks in Bldg 15, and zero wasted transit minutes.',
-        houses: { aethelis: 3, corvus: 1 },
-        traits: { intellect: 3, ambition: 1 }
+        lead: 'Dawn',
+        sub: '8:00 AM sunrise over Davie',
+        image: 'assets/art/q1_dawn.jpg',
+        houses: { corvus: 2, vespera: 2 },
+        traits: { ambition: 2, empathy: 2 }
       },
       {
-        lead: 'Curate an atmosphere, not just credits.',
-        sub: 'Late-morning Humanities & Philosophy seminars with long golden-hour breaks to read, sketch, or write.',
-        houses: { bellatrix: 3, aethelis: 1 },
-        traits: { artistry: 3, adaptability: 1 }
-      },
-      {
-        lead: 'Front-load mornings so afternoons belong to leadership.',
-        sub: 'Clear out Tuesdays and Thursdays by 1:00 PM for SGA meetings, club pitches, and campus networking.',
-        houses: { corvus: 3, vespera: 1 },
-        traits: { ambition: 3, adaptability: 1 }
-      },
-      {
-        lead: 'Coordinate with your crew and keep breathing room.',
-        sub: 'Line up shared breaks for Building 17 study sessions, NHS volunteering, and keeping everyone’s sanity intact.',
-        houses: { vespera: 3, bellatrix: 1 },
-        traits: { empathy: 3, adaptability: 1 }
+        lead: 'Midnight',
+        sub: '11:58 PM under the stars',
+        image: 'assets/art/q1_midnight.jpg',
+        houses: { aethelis: 2, bellatrix: 2 },
+        traits: { intellect: 2, artistry: 2 }
       }
     ]
   },
   {
-    chapter: 'Chapter II',
-    location: 'D2L Dropbox · 11:42 PM',
-    title: 'The Seventeen-Minute Crisis',
-    scenario:
-      'A major ENC 1102 / Honors project locks on D2L at 11:59 PM. Your Wi-Fi stutters right as you spot a glaring flaw in your second section. The clock is ticking.',
+    chapter: 'Trial II',
+    layout: 'grid',
+    title: 'Where on campus do you belong?',
+    prompt: 'Follow the place that calls to you between classes.',
     options: [
       {
-        lead: 'Switch to hotspot and surgically patch the logic.',
-        sub: 'Strip out the weak claim, tighten the citations, verify the PDF export, and submit at 11:56 PM with zero panic.',
-        houses: { aethelis: 3, corvus: 1 },
-        traits: { intellect: 2, adaptability: 2 }
-      },
-      {
-        lead: 'Rewrite the conclusion so brilliantly it eclipses the flaw.',
-        sub: 'If the middle is imperfect, make the voice and final metaphor so memorable the professor forgives everything.',
-        houses: { bellatrix: 3 },
-        traits: { artistry: 3, adaptability: 1 }
-      },
-      {
-        lead: 'Submit the clean draft now, then email the professor proactively.',
-        sub: 'Lock in the timestamp first so you never eat a late penalty, then professionally pitch a polished addendum.',
-        houses: { corvus: 3, aethelis: 1 },
-        traits: { ambition: 2, adaptability: 2 }
-      },
-      {
-        lead: 'Check the group chat first — if D2L is lagging for others, rally.',
-        sub: 'Screenshot the glitch, calm down two panicking classmates, and upload together once the portal stabilizes.',
-        houses: { vespera: 3, corvus: 1 },
-        traits: { empathy: 3, adaptability: 1 }
-      }
-    ]
-  },
-  {
-    chapter: 'Chapter III',
-    location: 'A. Hugh Adams Central / North Campus · 11:30 AM',
-    title: 'The Two-Hour Gap Between Classes',
-    scenario:
-      'You just walked out of a morning lecture and your next professor does not start until 1:30 PM. The South Florida sun is blazing, and the entire college campus is yours. Where do you vanish?',
-    options: [
-      {
-        lead: 'Second floor of the Library or near the Science Rotunda.',
-        sub: 'Noise-canceling headphones on, whiteboard markers out, turning lecture notes into a clean mental model.',
-        houses: { aethelis: 3 },
-        traits: { intellect: 3, ambition: 1 }
-      },
-      {
-        lead: 'A quiet corner near Bailey Hall or the hidden humanities stacks.',
-        sub: 'People-watching, journaling, listening to an album front-to-back, and pretending campus is an indie film set.',
-        houses: { bellatrix: 3 },
-        traits: { artistry: 3, empathy: 1 }
-      },
-      {
-        lead: 'Building 5 / Building 47 lounge or Student Affairs (Bldg 19).',
-        sub: 'Checking in with advisors, plotting the next club event, and somehow ending up in three productive conversations.',
-        houses: { corvus: 3 },
-        traits: { ambition: 3, intellect: 1 }
-      },
-      {
-        lead: 'Out by Memorial Lake or the ASC tutoring tables.',
-        sub: 'Grabbing lunch with friends, helping a junior navigate their first college syllabus, and actually decompressing.',
-        houses: { vespera: 3 },
-        traits: { empathy: 3, artistry: 1 }
-      }
-    ]
-  },
-  {
-    chapter: 'Chapter IV',
-    location: 'Friday CARES · 10:00 AM',
-    title: 'The Friday Morning Choice',
-    scenario:
-      'No regular college lectures this morning — it is Friday CARES at CA. Four rooms are open across Building 5 and Building 9, each pulling at a different part of you.',
-    options: [
-      {
-        lead: 'Room 9/206 Math & PSAT Strategy Lab.',
-        sub: 'Dissecting the hardest practice problems and reverse-engineering why the test writers love trap answers.',
-        houses: { aethelis: 3, corvus: 1 },
-        traits: { intellect: 3, ambition: 1 }
-      },
-      {
-        lead: 'College Essay Workshop & Yearbook Layout Corner.',
-        sub: 'Helping refine personal statements until every opening sentence hits like a lightning bolt.',
-        houses: { bellatrix: 3, vespera: 1 },
-        traits: { artistry: 3, empathy: 1 }
-      },
-      {
-        lead: 'University Rep Visit & QuestBridge / Bright Futures App Lab.',
-        sub: 'Asking sharp questions to the admissions officer and dialing in your scholarship timeline early.',
-        houses: { corvus: 3, aethelis: 1 },
-        traits: { ambition: 3, intellect: 1 }
-      },
-      {
-        lead: 'NHS Service Project & Peer Tutoring Room.',
-        sub: 'Packing care kits for local patients and walking nervous classmates through next week’s exam.',
-        houses: { vespera: 3 },
-        traits: { empathy: 4 }
-      }
-    ]
-  },
-  {
-    chapter: 'Chapter V',
-    location: 'General Assembly Auditorium',
-    title: 'When the Spotlight Glitches',
-    scenario:
-      'The entire CA student body is packed into the auditorium for General Assembly. Right as the student-led segment begins, the projector freezes and awkward silence ripples across 400 seats. What is your instinct?',
-    options: [
-      {
-        lead: 'Slip straight to the AV booth to diagnose the HDMI/display feed.',
-        sub: 'You do not need the spotlight — you just want the system fixed in thirty seconds flat.',
-        houses: { aethelis: 3, vespera: 1 },
-        traits: { intellect: 2, adaptability: 2 }
-      },
-      {
-        lead: 'Turn the silence into a bit.',
-        sub: 'Drop a perfectly timed witty riff or improvise a live dramatic intro so the crowd laughs with you.',
-        houses: { bellatrix: 3, corvus: 1 },
-        traits: { artistry: 2, adaptability: 2 }
-      },
-      {
-        lead: 'Step up to the mic and command the room without the slides.',
-        sub: 'You already know the talking points — keep the momentum rolling like it was planned all along.',
-        houses: { corvus: 3 },
-        traits: { ambition: 3, adaptability: 1 }
-      },
-      {
-        lead: 'Signal the nervous presenter from the front row to steady them.',
-        sub: 'Start an encouraging wave of applause and hand them a backup cue card so they never feel alone onstage.',
-        houses: { vespera: 3, bellatrix: 1 },
-        traits: { empathy: 3, adaptability: 1 }
-      }
-    ]
-  },
-  {
-    chapter: 'Chapter VI',
-    location: 'Shared Google Slides · 9:15 PM',
-    title: 'The Honors Group Project Meltdown',
-    scenario:
-      'Four CA students, one high-stakes Honors presentation tomorrow morning. One teammate over-researched 40 pages of raw data, and another still has "TBD" on three blank slides. How do you rescue it?',
-    options: [
-      {
-        lead: 'Distill the 40 pages into three razor-sharp charts and a clean thesis.',
-        sub: 'Cut the noise, verify every number, and make the core argument impossible to poke holes in.',
-        houses: { aethelis: 3 },
-        traits: { intellect: 3, adaptability: 1 }
-      },
-      {
-        lead: 'Take over the visual direction and narrative arc.',
-        sub: 'Redesign the deck from scratch with cohesive typography and a hook that wakes up a 9:30 AM lecture hall.',
-        houses: { bellatrix: 3 },
-        traits: { artistry: 3, ambition: 1 }
-      },
-      {
-        lead: 'Jump on a 10-minute call and assign exact micro-deadlines.',
-        sub: 'No drama, no passive-aggressive comments — clear roles, a 10:30 PM checkpoint, and a rehearsed handoff.',
-        houses: { corvus: 3 },
-        traits: { ambition: 3, adaptability: 1 }
-      },
-      {
-        lead: 'DM the quiet teammate first to see if they are overwhelmed.',
-        sub: 'Co-write their slides together on a quick call so everyone walks in confident and nobody gets thrown under the bus.',
-        houses: { vespera: 3 },
-        traits: { empathy: 3, intellect: 1 }
-      }
-    ]
-  },
-  {
-    chapter: 'Chapter VII',
-    location: 'Professor’s Office Hours',
-    title: 'The Unexpected 84%',
-    scenario:
-      'You studied hard for a brutal college midterm and got an 84%. Not bad — your 2.5 GPA floor is miles away — yet you know you are capable of more. You knock on the professor’s door.',
-    options: [
-      {
-        lead: 'Bring a list of the exact concepts you missed to dissect the edge cases.',
-        sub: 'You do not care about begging for points; you want to understand the underlying principle cold.',
-        houses: { aethelis: 3 },
+        lead: 'Buehler Planetarium',
+        sub: 'Quiet dome & cosmic logic',
+        image: 'assets/art/q2_planetarium.jpg',
+        houses: { aethelis: 4 },
         traits: { intellect: 4 }
       },
       {
-        lead: 'Debate the interpretation of an open-ended essay question.',
-        sub: 'You made a bold, unconventional argument — and you are ready to defend its nuance thoughtfully.',
-        houses: { bellatrix: 3, corvus: 1 },
-        traits: { artistry: 2, intellect: 2 }
-      },
-      {
-        lead: 'Ask what separates an A student from a top-1% student in this class.',
-        sub: 'Build a real rapport with the professor — because great mentors also write unforgettable recommendation letters.',
-        houses: { corvus: 3 },
-        traits: { ambition: 3, empathy: 1 }
-      },
-      {
-        lead: 'Ask how to structure a study group so the whole row improves next exam.',
-        sub: 'Half the class struggled on the same section, and you want to turn the feedback into a shared game plan.',
-        houses: { vespera: 3, aethelis: 1 },
-        traits: { empathy: 3, intellect: 1 }
-      }
-    ]
-  },
-  {
-    chapter: 'Chapter VIII',
-    location: 'Walkway Between Bldg 5 & Bldg 17 · 2:15 PM',
-    title: 'The Classic Broward Monsoon',
-    scenario:
-      'Out of nowhere, the sky turns dark violet and a sideways South Florida downpour traps you under an awning ten minutes before class with no umbrella. What happens next?',
-    options: [
-      {
-        lead: 'Pull up live Doppler radar and calculate the exact 90-second lull.',
-        sub: 'Map the covered breezeways building-by-building and arrive dry while everyone else is soaked.',
-        houses: { aethelis: 3 },
-        traits: { intellect: 2, adaptability: 2 }
-      },
-      {
-        lead: 'Romanticize the storm for three full minutes.',
-        sub: 'Take an aesthetic rain photo, queue up a moody soundtrack, and embrace arriving slightly dramatic.',
-        houses: { bellatrix: 3 },
-        traits: { artistry: 3, adaptability: 1 }
-      },
-      {
-        lead: 'Negotiate a shared umbrella sprint with a passing classmate.',
-        sub: 'Zero hesitation — you are not missing attendance or the first five minutes of a lecture over Florida weather.',
-        houses: { corvus: 3, vespera: 1 },
-        traits: { ambition: 2, adaptability: 2 }
-      },
-      {
-        lead: 'Lend your extra hoodie to a shivering friend and wait it out together.',
-        sub: 'Text the professor a polite heads-up and turn the storm delay into an unplanned heart-to-heart.',
-        houses: { vespera: 3, bellatrix: 1 },
-        traits: { empathy: 3, adaptability: 1 }
-      }
-    ]
-  },
-  {
-    chapter: 'Chapter IX',
-    location: 'Broward College Course Catalog',
-    title: 'The Free Elective Wildcard',
-    scenario:
-      'All your high school and AA core requirements are locked in. You have 3 completely free college credits left — paid for by CA, zero strings attached. Which course do you impulsively enroll in?',
-    options: [
-      {
-        lead: 'Observational Astronomy with Buehler Planetarium dome nights.',
-        sub: 'Telescopes, orbital mechanics, and staring straight into deep space on a weeknight.',
-        houses: { aethelis: 3, bellatrix: 1 },
-        traits: { intellect: 3, artistry: 1 }
-      },
-      {
-        lead: 'Creative Writing, Film Studies, or Stagecraft at Bailey Hall.',
-        sub: 'A semester dedicated entirely to craft, critique, and making something that did not exist before.',
-        houses: { bellatrix: 3 },
+        lead: 'Bailey Hall',
+        sub: 'Velvet curtains & spotlight',
+        image: 'assets/art/q2_bailey.jpg',
+        houses: { bellatrix: 4 },
         traits: { artistry: 4 }
       },
       {
-        lead: 'Constitutional Law, Negotiation, or Startup Entrepreneurship.',
-        sub: 'Understanding how power, markets, and institutions actually move behind the scenes.',
-        houses: { corvus: 3 },
-        traits: { ambition: 3, intellect: 1 }
-      },
-      {
-        lead: 'Abnormal Psychology, Bioethics, or Community Public Health.',
-        sub: 'Exploring how human minds heal, connect, and survive under pressure.',
-        houses: { vespera: 3 },
-        traits: { empathy: 3, intellect: 1 }
-      }
-    ]
-  },
-  {
-    chapter: 'Chapter X',
-    location: 'BC Courtyard · Club Rush',
-    title: 'The Club Fair Gambit',
-    scenario:
-      'Tables line the sunlit plaza. Most of Broward College’s active clubs are secretly powered by College Academy students. You stop at the edge of the crowd — what actually pulls you in?',
-    options: [
-      {
-        lead: 'A table with a live prototype, puzzle challenge, or hackathon flyer.',
-        sub: 'You want a room full of builders where ideas get tested, not just talked about.',
-        houses: { aethelis: 3 },
-        traits: { intellect: 3, adaptability: 1 }
-      },
-      {
-        lead: 'A handcrafted zine, theatre poster, or open-mic sign-up sheet.',
-        sub: 'You are looking for the weird, brilliant creatives who make campus feel alive.',
-        houses: { bellatrix: 3 },
-        traits: { artistry: 3, empathy: 1 }
-      },
-      {
-        lead: 'None of them quite fit — so you ask Student Life how to charter a new one.',
-        sub: 'Why join an existing club when you can recruit a founding board and build a legacy from scratch?',
-        houses: { corvus: 3, bellatrix: 1 },
+        lead: 'Building 5 Council',
+        sub: 'Where leaders plot the semester',
+        image: 'assets/art/q2_bldg5.jpg',
+        houses: { corvus: 4 },
         traits: { ambition: 4 }
       },
       {
-        lead: 'NHS, Pre-Med, or an advocacy group organizing a real local drive.',
-        sub: 'You want your extracurriculars to leave Broward County genuinely better than you found it.',
-        houses: { vespera: 3 },
-        traits: { empathy: 3, ambition: 1 }
-      }
-    ]
-  },
-  {
-    chapter: 'Chapter XI',
-    location: 'Graduation & Senior Send-Off',
-    title: 'The Dual-Diploma Horizon',
-    scenario:
-      'Picture yourself walking across the stage with BOTH your high school diploma and your Associate of Arts degree in hand. Looking back at your two years at CA, what makes you proudest?',
-    options: [
-      {
-        lead: 'That you mastered college-level rigor years ahead of schedule.',
-        sub: 'You proved to yourself that no subject, syllabus, or challenge is too complex to conquer.',
-        houses: { aethelis: 3, corvus: 1 },
-        traits: { intellect: 3, ambition: 1 }
-      },
-      {
-        lead: 'That you found your voice without ever conforming to a mold.',
-        sub: 'You turned two intense years into a chapter rich with curiosity, taste, and self-discovery.',
-        houses: { bellatrix: 3 },
-        traits: { artistry: 3, adaptability: 1 }
-      },
-      {
-        lead: 'That you built momentum — scholarships, leadership, and an unstoppable launchpad.',
-        sub: 'You leveraged every advisor, credit, and opportunity CA offered to open doors worldwide.',
-        houses: { corvus: 3 },
-        traits: { ambition: 3, adaptability: 1 }
-      },
-      {
-        lead: 'The tight-knit CA family you stood beside through every late night.',
-        sub: 'No class rankings, no toxic rivalry — just people who genuinely cheered when you won.',
-        houses: { vespera: 3 },
+        lead: 'Memorial Lake',
+        sub: 'Calm water & good company',
+        image: 'assets/art/q2_lake.jpg',
+        houses: { vespera: 4 },
         traits: { empathy: 4 }
       }
     ]
   },
   {
-    chapter: 'Chapter XII',
-    location: 'The Hidden Study Above Building 5',
-    title: 'The Final Relic of the Sorter',
-    scenario:
-      'Before the CA Sorter speaks your House aloud, four candlelit relics rest on an antique oak desk in a secret room above campus. Only one hums when you reach out. Which do you choose?',
+    chapter: 'Trial III',
+    layout: 'split',
+    title: 'Solo Grind or Study Squad?',
+    prompt: 'Finals week arrives. How do you conquer it?',
     options: [
       {
-        lead: 'A brass celestial astrolabe engraved with shifting equations.',
-        sub: 'Cool to the touch, humming softly like the dome of the Buehler Planetarium at dusk.',
-        houses: { aethelis: 4 },
-        traits: { intellect: 3, artistry: 1 }
+        lead: 'Solo Sanctuary',
+        sub: 'Headphones on, locked in',
+        image: 'assets/art/q3_solo.jpg',
+        houses: { aethelis: 2, bellatrix: 2 },
+        traits: { intellect: 2, artistry: 2 }
       },
       {
-        lead: 'A crimson-bound leather journal whose pages shimmer with gold ink.',
-        sub: 'It smells faintly of rain, cedar, and backstage velvet from Bailey Hall.',
+        lead: 'Study Circle',
+        sub: 'Whiteboards & late-night laughs',
+        image: 'assets/art/q3_squad.jpg',
+        houses: { vespera: 2, corvus: 2 },
+        traits: { empathy: 2, ambition: 2 }
+      }
+    ]
+  },
+  {
+    chapter: 'Trial IV',
+    layout: 'grid',
+    title: 'Choose a relic from Building 5',
+    prompt: 'Four objects rest on a candlelit oak desk. Only one hums for you.',
+    options: [
+      {
+        lead: 'Brass Astrolabe',
+        sub: 'Precision & hidden patterns',
+        image: 'assets/art/q4_astrolabe.jpg',
+        houses: { aethelis: 4 },
+        traits: { intellect: 3, adaptability: 1 }
+      },
+      {
+        lead: 'Crimson Journal',
+        sub: 'Untold stories & gold ink',
+        image: 'assets/art/q4_journal.jpg',
         houses: { bellatrix: 4 },
         traits: { artistry: 3, empathy: 1 }
       },
       {
-        lead: 'A heavy amethyst signet ring forged with twin crossed keys.',
-        sub: 'It radiates quiet authority — the unmistakable weight of doors waiting to be unlocked.',
+        lead: 'Crossed Gold Keys',
+        sub: 'Ambition & unlocked doors',
+        image: 'assets/art/q4_keys.jpg',
         houses: { corvus: 4 },
         traits: { ambition: 3, adaptability: 1 }
       },
       {
-        lead: 'A warm glass lantern holding an ever-burning emerald flame.',
-        sub: 'Steady even in a Broward storm, casting light far enough for everyone walking beside you.',
+        lead: 'Emerald Lantern',
+        sub: 'Warmth in any storm',
+        image: 'assets/art/q4_lantern.jpg',
         houses: { vespera: 4 },
         traits: { empathy: 3, adaptability: 1 }
+      }
+    ]
+  },
+  {
+    chapter: 'Trial V',
+    layout: 'split',
+    title: 'A Broward storm hits. You…',
+    prompt: 'Sideways rain traps you between Bldg 5 and Bldg 17.',
+    options: [
+      {
+        lead: 'Wait in the Archway',
+        sub: 'Read the radar & time the lull',
+        image: 'assets/art/q5_radar.jpg',
+        houses: { aethelis: 2, vespera: 2 },
+        traits: { intellect: 2, adaptability: 2 }
+      },
+      {
+        lead: 'Sprint Through the Rain',
+        sub: 'Embrace the lightning & chaos',
+        image: 'assets/art/q5_sprint.jpg',
+        houses: { corvus: 2, bellatrix: 2 },
+        traits: { ambition: 2, adaptability: 3 }
+      }
+    ]
+  },
+  {
+    chapter: 'Trial VI',
+    layout: 'grid',
+    title: 'Pick your dream free elective',
+    prompt: 'Three free Broward College credits, zero prerequisites.',
+    options: [
+      {
+        lead: 'Astronomy & Code',
+        sub: 'Decode the universe',
+        image: 'assets/art/q6_stem.jpg',
+        houses: { aethelis: 4 },
+        traits: { intellect: 4 }
+      },
+      {
+        lead: 'Theatre & Film',
+        sub: 'Create something unforgettable',
+        image: 'assets/art/q6_arts.jpg',
+        houses: { bellatrix: 4 },
+        traits: { artistry: 4 }
+      },
+      {
+        lead: 'Law & Strategy',
+        sub: 'Master the art of power',
+        image: 'assets/art/q6_strategy.jpg',
+        houses: { corvus: 4 },
+        traits: { ambition: 4 }
+      },
+      {
+        lead: 'Psych & Medicine',
+        sub: 'Heal & understand minds',
+        image: 'assets/art/q6_health.jpg',
+        houses: { vespera: 4 },
+        traits: { empathy: 4 }
+      }
+    ]
+  },
+  {
+    chapter: 'Trial VII',
+    layout: 'split',
+    title: 'Masterplan or Pure Spark?',
+    prompt: 'One final instinct before the Sorter speaks.',
+    options: [
+      {
+        lead: 'The Masterplan',
+        sub: 'Every credit & move mapped out',
+        image: 'assets/art/q7_plan.jpg',
+        houses: { aethelis: 2, corvus: 2 },
+        traits: { intellect: 2, ambition: 2 }
+      },
+      {
+        lead: 'The Spark',
+        sub: 'Follow pure inspiration & heart',
+        image: 'assets/art/q7_spark.jpg',
+        houses: { bellatrix: 2, vespera: 2 },
+        traits: { artistry: 2, empathy: 2 }
       }
     ]
   }

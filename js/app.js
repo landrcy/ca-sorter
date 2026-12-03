@@ -40,8 +40,9 @@ const els = {
   constellationBar: document.getElementById('constellation-bar'),
   constellationFill: document.getElementById('constellation-fill'),
   questionPanel: document.getElementById('question-panel'),
+  quizMiniHat: document.getElementById('quiz-mini-hat'),
+  transitionVeil: document.getElementById('transition-veil'),
   qChapter: document.getElementById('q-chapter'),
-  qLocation: document.getElementById('q-location'),
   qTitle: document.getElementById('q-title'),
   qScenario: document.getElementById('q-scenario'),
   optionsList: document.getElementById('options-list'),
@@ -88,6 +89,7 @@ function init() {
   renderLandingHouses();
   renderCodexModal();
   buildConstellationNodes();
+  preloadQuestionArtwork();
   bindEvents();
   setupIDCardTilt();
 }
@@ -188,31 +190,66 @@ function startQuiz() {
   switchView('quiz');
 }
 
+function preloadQuestionArtwork() {
+  QUESTIONS.forEach((q) => {
+    q.options.forEach((opt) => {
+      if (opt.image) {
+        const img = new Image();
+        img.src = opt.image;
+      }
+    });
+  });
+}
+
 function renderQuestion(index) {
   const q = QUESTIONS[index];
   els.qChapter.textContent = `${q.chapter}  ·  ${index + 1} of ${QUESTIONS.length}`;
-  els.qLocation.textContent = q.location;
   els.qTitle.textContent = q.title;
-  els.qScenario.textContent = q.scenario;
+  els.qScenario.textContent = q.prompt;
 
-  const chosen = state.answers[index];
-  els.optionsList.innerHTML = q.options
+  // Reset hat tilt
+  if (els.quizMiniHat) els.quizMiniHat.style.transform = 'rotate(0deg) scale(1)';
+
+  const isSplit = q.layout === 'split';
+  els.optionsList.className = `visual-options-wrap ${isSplit ? 'layout-split' : 'layout-grid'}`;
+
+  const cardsHtml = q.options
     .map(
       (opt, optIdx) => `
-      <button type="button" class="option-btn ${chosen === optIdx ? 'is-selected' : ''}" data-option="${optIdx}">
-        <span class="option-key">${optIdx + 1}</span>
-        <span class="option-body">
-          <span class="option-lead">${opt.lead}</span>
-          <span class="option-sub">${opt.sub}</span>
+      <button
+        type="button"
+        class="visual-choice-card"
+        data-option="${optIdx}"
+        style="animation-delay: ${optIdx * 85}ms"
+      >
+        <img class="visual-choice-bg" src="${opt.image}" alt="${opt.lead}" loading="eager" />
+        <span class="visual-choice-scrim" aria-hidden="true"></span>
+        <span class="visual-choice-shimmer" aria-hidden="true"></span>
+        <span class="visual-choice-caption">
+          <span class="visual-choice-lead">${opt.lead}</span>
+          <span class="visual-choice-sub">${opt.sub}</span>
         </span>
       </button>
     `
     )
     .join('');
 
-  els.optionsList.querySelectorAll('.option-btn').forEach((btn) => {
-    btn.addEventListener('mouseenter', () => caAudio.playHover());
-    btn.addEventListener('click', () => handleOptionSelect(Number(btn.dataset.option)));
+  els.optionsList.innerHTML = isSplit
+    ? `${cardsHtml}<span class="split-or-badge" aria-hidden="true">OR</span>`
+    : cardsHtml;
+
+  els.optionsList.querySelectorAll('.visual-choice-card').forEach((card, idx) => {
+    card.addEventListener('mouseenter', () => {
+      caAudio.playHover();
+      if (els.quizMiniHat) {
+        const tilt = idx % 2 === 0 ? -9 : 9;
+        els.quizMiniHat.style.transform = `rotate(${tilt}deg) scale(1.06)`;
+      }
+    });
+    card.addEventListener('mouseleave', () => {
+      if (els.quizMiniHat) els.quizMiniHat.style.transform = 'rotate(0deg) scale(1)';
+    });
+    card.addEventListener('click', (e) => handleOptionSelect(Number(card.dataset.option), card, e));
   });
 
   els.btnBack.disabled = index === 0;
@@ -230,32 +267,54 @@ function updateConstellation(activeIdx) {
   });
 }
 
-function handleOptionSelect(optIndex) {
+function handleOptionSelect(optIndex, cardEl) {
   if (state.isAdvancing) return;
   state.isAdvancing = true;
   state.answers[state.currentQ] = optIndex;
 
-  // Highlight selected option immediately
-  els.optionsList.querySelectorAll('.option-btn').forEach((btn) => {
-    btn.classList.toggle('is-selected', Number(btn.dataset.option) === optIndex);
+  els.optionsList.classList.add('has-selection');
+
+  // Chosen glow + dismissed dissolve choreography
+  els.optionsList.querySelectorAll('.visual-choice-card').forEach((btn) => {
+    const isChosen = Number(btn.dataset.option) === optIndex;
+    btn.classList.toggle('is-chosen', isChosen);
+    btn.classList.toggle('is-dismissed', !isChosen);
   });
+
+  // Mini golden particle burst right from the clicked card!
+  if (cardEl) {
+    const rect = cardEl.getBoundingClientRect();
+    particles.triggerBurst(
+      ['#f0d394', '#d8b36a', '#ffffff'],
+      rect.left + rect.width / 2,
+      rect.top + rect.height / 2
+    );
+  }
 
   caAudio.playSelect(state.currentQ);
 
+  // Sweep the golden mist veil & transition to next trial
   setTimeout(() => {
     if (state.currentQ < QUESTIONS.length - 1) {
       els.questionPanel.classList.add('is-transitioning');
+      if (els.transitionVeil) els.transitionVeil.classList.add('is-active');
+
       setTimeout(() => {
         state.currentQ += 1;
         renderQuestion(state.currentQ);
         els.questionPanel.classList.remove('is-transitioning');
+        if (els.transitionVeil) els.transitionVeil.classList.remove('is-active');
         state.isAdvancing = false;
-      }, 240);
+      }, 340);
     } else {
-      state.isAdvancing = false;
-      runSortingCeremony();
+      if (els.transitionVeil) els.transitionVeil.classList.add('is-active');
+      setTimeout(() => {
+        if (els.transitionVeil) els.transitionVeil.classList.remove('is-active');
+        state.isAdvancing = false;
+        runSortingCeremony();
+      }, 320);
     }
-  }, 260);
+  }, 460);
 }
 
 function goBackQuestion() {
@@ -266,7 +325,7 @@ function goBackQuestion() {
     state.currentQ -= 1;
     renderQuestion(state.currentQ);
     els.questionPanel.classList.remove('is-transitioning');
-  }, 200);
+  }, 240);
 }
 
 /* ==========================================================================
