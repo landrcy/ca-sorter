@@ -1,70 +1,70 @@
 /* ==========================================================================
-   THE CA SORTER — Houses, Lore, Crests & 12 Detailed CA@BC Scenarios
+   THE CA SORTER — Houses, Lore, Crests & 7 Visual CA@BC Trials
    ========================================================================== */
 
 export const HOUSES = {
-  aethelis: {
-    id: 'aethelis',
-    name: 'House Aethelis',
-    order: 'The Observatory Order',
-    motto: 'Per Astra Ad Veritatem',
-    mottoTranslation: 'Through the Stars to Truth',
+  admirals: {
+    id: 'admirals',
+    name: 'The ASC Admirals',
+    order: 'The Smart Group',
+    motto: 'Scientia Est Potestas',
+    mottoTranslation: 'Knowledge Is Power',
     primary: '#5b8def',
     secondary: '#1c3357',
     accent: '#d8b36a',
     glow: 'rgba(91, 141, 239, 0.34)',
     particleColors: ['#5b8def', '#d8b36a', '#a8c7fa', '#f4ece0'],
-    hqCentral: 'Buehler Planetarium (Bldg 16) & Science Rotunda (Bldg 15)',
-    hqNorth: 'Building 62 Upper Stacks & North Science Wing',
-    hqNote: 'Where midnight derivations, lab notebooks, and 18-credit schedule optimizations quietly happen.',
-    lore: 'Members of House Aethelis are the architects of precision at The College Academy. You treat Broward College registration like a grandmaster opening, thrive in the quiet hum of the Science Rotunda and Buehler Planetarium, and find genuine satisfaction in untangling problems that make everyone else close their laptop. Whether debugging code at 11:55 PM or mapping out Calculus 1 proofs on a Building 17 whiteboard, you believe clarity is the highest form of magic.',
+    hqCentral: 'Building 17 · 2nd Floor ASC & Science Rotunda (Bldg 15)',
+    hqNorth: 'Building 62 Tutoring Commons & North Science Wing',
+    hqNote: 'Where Calculus proofs, organic chemistry whiteboards, and color-coded study guides reign supreme.',
+    lore: 'The ASC Admirals are the intellectual powerhouse of The College Academy. You live on the second floor of Building 17, read the syllabus cover-to-cover on Day 1, and treat an 18-credit STEM semester like a warm-up. While everyone else panics before a midterm, you are calmly explaining the hardest problem on the whiteboard — and secretly enjoying it.',
     courses: ['MAC 2311 · Calculus I', 'PHY 2048 · General Physics', 'COP 1334 · Intro to C++', 'AST 1002 · Astronomy', 'CHM 1045 · Gen Chemistry'],
-    clubs: ['Robotics & Coding Guild', 'Mu Alpha Theta', 'BC STEM Scholars', 'Astronomy Society'],
-    studyTwin: 'House Bellatrix',
-    studyTwinReason: 'Turns your airtight logic into unforgettable storytelling.',
-    rival: 'House Vespera',
-    rivalReason: 'Reminds you to actually step outside the Science Rotunda and touch grass.',
+    clubs: ['ASC Peer Tutors', 'Mu Alpha Theta', 'Robotics & Coding Guild', 'BC STEM Scholars'],
+    studyTwin: 'The Broward Bosses',
+    studyTwinReason: 'Pairs your unstoppable brainpower with their executive execution.',
+    rival: 'The Honors Loungers',
+    rivalReason: 'Infuriatingly gets an A after studying for twenty minutes on a couch.',
     archetypes: {
-      intellect: 'Arch-Calculator of Building 15',
-      artistry: 'Celestial Systems Designer',
-      ambition: 'Master of the 18-Credit Gambit',
-      empathy: 'Patient Lab-Partner Sage',
-      adaptability: '11:58 PM D2L Alchemist'
+      intellect: 'Grand Admiral of the ASC',
+      artistry: 'Celestial Theory Architect',
+      ambition: 'Commander of the 18-Credit Fleet',
+      empathy: 'Patient Whiteboard Sage',
+      adaptability: '11:56 PM Formula Master'
     }
   },
-  bellatrix: {
-    id: 'bellatrix',
-    name: 'House Bellatrix',
-    order: 'The Bailey Hall Syndicate',
-    motto: 'Ars Longa, Spiritus Liber',
-    mottoTranslation: 'Art Endures, the Spirit is Free',
+  loungers: {
+    id: 'loungers',
+    name: 'The Honors Loungers',
+    order: 'The Lazy Ones',
+    motto: 'Otium Cum Dignitate',
+    mottoTranslation: 'Minimum Effort, Maximum GPA',
     primary: '#d44d6f',
     secondary: '#6b1830',
     accent: '#e6be78',
     glow: 'rgba(212, 77, 111, 0.36)',
     particleColors: ['#d44d6f', '#e6be78', '#f28ca6', '#f4ece0'],
-    hqCentral: 'Bailey Hall (Bldg 4) & Bldg 17 Quiet Humanities Stacks',
-    hqNorth: 'Omni Auditorium (Bldg 60) & Courtyard Benches',
-    hqNote: 'Where ENC 1102 essays become manifestos and two-hour gaps turn into sketchbook sessions.',
-    lore: 'House Bellatrix claims the storytellers, aesthetes, and fearless thinkers of CA. You did not come to Broward College just to check off AA prerequisites — you came for the freedom to build a schedule around ideas that actually move you. You turn LIT 2000 prompts into literature, craft the Yearbook spreads everyone keeps forever, and bring the unmistakable soul of Bailey Hall into every seminar discussion.',
-    courses: ['ENC 1102 · Comp II', 'LIT 2000 · Intro to Literature', 'THE 2000 · Theatre Appreciation', 'PHI 2010 · Philosophy', 'ARH 2000 · Art History'],
-    clubs: ['CA Yearbook Club', 'Literary & Zine Collective', 'Bailey Hall Performing Arts', 'Film & Media Society'],
-    studyTwin: 'House Aethelis',
-    studyTwinReason: 'Gives your wildest creative concepts a rock-solid blueprint.',
-    rival: 'House Corvus',
-    rivalReason: 'Too busy running Robert’s Rules of Order in Bldg 5 to appreciate good subtext.',
+    hqCentral: 'Building 3 (Honors College Couches) & Bldg 17 Quiet Corners',
+    hqNorth: 'Building 47 Lounge Sofas & North Library Upper Floor',
+    hqNote: 'Where two-hour class gaps turn into legendary naps and 11:57 PM submissions still somehow earn an A.',
+    lore: 'The Honors Loungers have perfected the ancient art of doing the absolute least while still surviving College Academy. You have claimed permanent territory on the Honors Lounge couches, mastered the power of strategic procrastination, and somehow write your best ENC 1102 essays with twelve minutes left on the D2L clock. Why stress when vibes and pure instinct get the job done?',
+    courses: ['THE 2000 · Theatre Appreciation', 'HUM 1020 · Humanities', 'PHI 2010 · Philosophy', 'ARH 2000 · Art History', 'LIT 2000 · Literature'],
+    clubs: ['Honors Lounge Couch Committee', 'Film & Media Society', 'CA Yearbook Club', 'Nap & Coffee Collective'],
+    studyTwin: 'The Student Life Simps',
+    studyTwinReason: 'Always brings you free snacks from the courtyard so you never have to stand up.',
+    rival: 'The ASC Admirals',
+    rivalReason: 'Way too awake at 8:00 AM for your peace of mind.',
     archetypes: {
-      intellect: 'Philosopher of the Quiet Stacks',
-      artistry: 'Sovereign of Bailey Hall',
-      ambition: 'Visionary Creative Director',
-      empathy: 'Chronicler of the CA Spirit',
-      adaptability: 'Improvisational Essay Alchemist'
+      intellect: 'Effortless Couch Philosopher',
+      artistry: 'Sovereign of the Two-Hour Break',
+      ambition: 'CEO of Strategic Procrastination',
+      empathy: 'Chillest Presence in Bldg 3',
+      adaptability: '11:58 PM D2L Miracle Worker'
     }
   },
-  corvus: {
-    id: 'corvus',
-    name: 'House Corvus',
-    order: 'The Building 5 Strategists',
+  bosses: {
+    id: 'bosses',
+    name: 'The Broward Bosses',
+    order: 'The Leading Ones',
     motto: 'Consilio et Audacia',
     mottoTranslation: 'By Strategy and Boldness',
     primary: '#b374e8',
@@ -72,93 +72,93 @@ export const HOUSES = {
     accent: '#d8b36a',
     glow: 'rgba(179, 116, 232, 0.34)',
     particleColors: ['#b374e8', '#d8b36a', '#d7b4f7', '#f4ece0'],
-    hqCentral: 'Building 5 (CA Command) & Building 19 (Student Affairs)',
-    hqNorth: 'Building 47 (North CA HQ) & Building 46 Student Services',
-    hqNote: 'Where BC club presidencies, Bright Futures roadmaps, and General Assembly scripts are forged.',
-    lore: 'House Corvus is the strategic engine of The College Academy. While most high schoolers are still asking for hall passes, you are running Broward College organizations, commanding the General Assembly microphone, and booking advising appointments on BC Navigate before seats even open. Ambitious, eloquent, and perpetually two steps ahead, you treat CA as a launchpad to the world’s top universities.',
+    hqCentral: 'Building 5 (CA Command) & SGA Executive Suite',
+    hqNorth: 'Building 47 (North CA HQ) & Student Government Office',
+    hqNote: 'Where club presidencies, General Assembly speeches, and Ivy League roadmaps are forged.',
+    lore: 'The Broward Bosses run this campus before even turning eighteen. You hold three club officer titles, know every advisor and administrator by first name, command the General Assembly mic without notes, and treat BC Navigate like a chessboard. Driven, sharp, and relentlessly ambitious, you are already plotting your next five moves while everyone else is still looking for Building 9.',
     courses: ['ECO 2013 · Macroeconomics', 'SPC 1608 · Public Speaking', 'POS 2041 · American Gov', 'MAN 2021 · Management', 'MAR 2011 · Marketing'],
     clubs: ['Student Government (SGA)', 'Debate & Model UN', 'DECA / Business Leaders', 'CA Student Ambassadors'],
-    studyTwin: 'House Vespera',
-    studyTwinReason: 'Pairs your executive drive with unmistakable heart.',
-    rival: 'House Bellatrix',
-    rivalReason: 'Refuses to stick to the meeting agenda you color-coded.',
+    studyTwin: 'The ASC Admirals',
+    studyTwinReason: 'Unstoppable duo when strategy meets raw academic firepower.',
+    rival: 'The Student Life Simps',
+    rivalReason: 'Spends 45 minutes socializing before you can even start the agenda.',
     archetypes: {
       intellect: 'Grand Strategist of Building 5',
-      artistry: 'Silver-Tongued Keynote Architect',
-      ambition: 'Chancellor of Campus Affairs',
-      empathy: 'Coalition Builder of BC',
-      adaptability: 'Master of the Last-Minute Pivot'
+      artistry: 'Silver-Tongued Keynote Boss',
+      ambition: 'Supreme Chancellor of Broward College',
+      empathy: 'Coalition Builder of CA',
+      adaptability: 'Master of the Executive Pivot'
     }
   },
-  vespera: {
-    id: 'vespera',
-    name: 'House Vespera',
-    order: 'The Memorial Lake Keepers',
-    motto: 'Cor Fortis, Manus Parata',
-    mottoTranslation: 'A Strong Heart, a Ready Hand',
+  simps: {
+    id: 'simps',
+    name: 'The Student Life Simps',
+    order: 'The Friendly Ones',
+    motto: 'Semper Ad Mensam',
+    mottoTranslation: 'First to Every Event & Every Friend in Need',
     primary: '#4eb883',
     secondary: '#173d2c',
     accent: '#e0c078',
     glow: 'rgba(78, 184, 131, 0.32)',
     particleColors: ['#4eb883', '#e0c078', '#8ee3b6', '#f4ece0'],
-    hqCentral: 'Memorial Lake & Health Science Simulation (Bldg 8) / ASC (Bldg 17)',
-    hqNorth: 'North Wetlands Courtyard & Bldg 62 Tutoring Commons',
-    hqNote: 'Where NHS service drives, peer tutoring circles, and lifelong CA friendships take root.',
-    lore: 'House Vespera is the warm heartbeat that makes The College Academy feel like family. You are the first to show up to Friday CARES, the steady voice tutoring a friend in Building 17 before a brutal midterm, and the quiet force behind NHS’s 200-member service projects. Drawn to medicine, psychology, and human impact, you prove that excellence at CA is never about competing — it is about lifting the whole cohort together.',
-    courses: ['BSC 2010 · General Biology', 'PSY 2012 · General Psychology', 'HSC 1531 · Medical Terminology', 'SYG 2000 · Sociology', 'DEP 2004 · Human Development'],
-    clubs: ['National Honor Society (NHS)', 'Pre-Med & HOSA', 'Amnesty & Service League', 'CA Peer Mentors'],
-    studyTwin: 'House Corvus',
-    studyTwinReason: 'Turns your community vision into campus-wide action.',
-    rival: 'House Aethelis',
-    rivalReason: 'Occasionally needs you to remind them that humans are not variables.',
+    hqCentral: 'Building 19 (Student Affairs) & Memorial Lake Courtyard',
+    hqNorth: 'Building 46 Student Life Plaza & North Wetlands Courtyard',
+    hqNote: 'Where free pizza, Friday CARES energy, NHS drives, and lifelong CA friendships live.',
+    lore: 'The Student Life Simps are the pure, warm heartbeat of College Academy. You know literally everyone on campus, never miss a Student Life free-merch or food pop-up, hype up every General Assembly, and make nervous juniors feel like family on Day 1. Whether organizing NHS service projects or turning a random courtyard bench into a hangout, you are the reason people love CA.',
+    courses: ['PSY 2012 · General Psychology', 'SYG 2000 · Sociology', 'BSC 2010 · General Biology', 'DEP 2004 · Human Development', 'COM 1000 · Communications'],
+    clubs: ['Student Life Event Crew', 'National Honor Society (NHS)', 'CA Peer Mentors', 'Amnesty & Service League'],
+    studyTwin: 'The Honors Loungers',
+    studyTwinReason: 'Best hangout energy on campus — zero stress, maximum laughs.',
+    rival: 'The Broward Bosses',
+    rivalReason: 'Always trying to turn your fun club socials into a formal board meeting.',
     archetypes: {
-      intellect: 'Diagnostician of Building 8',
-      artistry: 'Empathic Story-Keeper',
-      ambition: 'Servant-Leader of NHS',
-      empathy: 'Guardian of Memorial Lake',
-      adaptability: 'Calm Anchor in Finals Storm'
+      intellect: 'Social Encyclopedia of Campus',
+      artistry: 'Vibe Curator of Building 19',
+      ambition: 'President of Every Fun Club',
+      empathy: 'Guardian Angel of Memorial Lake',
+      adaptability: 'Ultimate Campus Connector'
     }
   }
 };
 
 export const SECRET_EVIL_HOUSE = {
-  id: 'maleficus',
-  name: 'House Maleficus',
-  order: 'The Forbidden 11:59 PM Syndicate',
-  motto: 'Nulla Gratia, Sola Chaos',
-  mottoTranslation: 'No Mercy, Only Chaos',
+  id: 'educators',
+  name: 'The Evil Educators',
+  order: 'The Forbidden Faculty Syndicate',
+  motto: 'Nulla Extra Credita',
+  mottoTranslation: 'No Extra Credit, No Mercy',
   primary: '#e6192e',
   secondary: '#2d060b',
   accent: '#ff6b4a',
   glow: 'rgba(230, 25, 46, 0.45)',
   particleColors: ['#e6192e', '#ff6b4a', '#7a0918', '#f4ece0'],
-  hqCentral: 'Parking Garage Level 4 (Bldg 108) & Unmarked Corridor Behind Bldg 5',
-  hqNorth: 'Flickering Stairwell of Bldg 47 & Haunted Vending Alcove',
-  hqNote: 'Where unsubmitted D2L drafts vanish, Expo markers mysteriously dry out, and chaos is plotted in hushed whispers.',
-  lore: 'The Sorter visibly recoiled the moment it read your mind. You were never meant for Aethelis, Bellatrix, Corvus, or Vespera — you belong to the forbidden fifth order that College Academy administration refuses to print in the handbook. You are the menace who hits "Reply All" on a campus-wide email, uploads corrupted PDFs at 11:58:59 PM to buy fourteen extra hours, treats the 2.5 GPA floor like a limbo bar, and makes even the Broward College geese cross the sidewalk when you approach Memorial Lake.',
+  hqCentral: 'The Locked Faculty Lounge Behind Bldg 5 & Grading Dungeon',
+  hqNorth: 'The Flickering Faculty Corridor of Bldg 47',
+  hqNote: 'Where 8:00 AM pop quizzes are forged, D2L dropboxes lock at 11:58 PM, and extra credit goes to die.',
+  lore: 'The Sorter visibly shuddered. You were never meant to sit with the students — you belong to The Evil Educators, the forbidden fifth order whispered about in Building 5 hallways. You assign 12-page MLA essays over Thanksgiving break, say "the bell doesn’t dismiss you, I do" in a college lecture hall, deduct 15 points for using the wrong font size, and smile warmly when someone asks if the final exam is cumulative.',
   courses: [
-    'EVL 2001 · Applied Chaos Theory',
-    'D2L 1159 · Corrupted File Forgery',
-    'ENC 666 · Weaponized Reply-All',
-    'LAW 2400 · Syllabus Loophole Exploitation',
-    'PSY 2999 · Group Project Sabotage'
+    'EVL 2001 · Surprise 8:00 AM Pop Quizzes',
+    'D2L 1158 · Early Dropbox Lockouts',
+    'ENC 666 · Holiday Break Essay Design',
+    'GRD 404 · Denying 89.9% Round-Ups',
+    'LEC 3000 · Reading Straight Off 90 Slides'
   ],
   clubs: [
-    'Unsanctioned Parking Garage Council',
-    'Anti-Honors Society',
-    'Midnight Fire-Alarm Guild',
-    'Campus Goose Syndicate'
+    'Anti-Extra-Credit Coalition',
+    'No-Late-Work Guild',
+    'Cumulative Final Society',
+    'Red Pen & Scantron Council'
   ],
-  studyTwin: 'None (Everyone left the group chat)',
-  studyTwinReason: 'Even your closest allies mysteriously "forgot" to share the Google Doc with you.',
-  rival: 'Academic Integrity & Building 5 Admin',
-  rivalReason: 'They have a thick manila folder with your name on it and zero proof… yet.',
+  studyTwin: 'None (Everyone dropped your class before Add/Drop)',
+  studyTwinReason: 'Your RateMyProfessors score is a 1.1 with 47 chili-pepper warnings.',
+  rival: 'Every Single CA Student & Academic Happiness',
+  rivalReason: 'You genuinely enjoy saying "this will be on the exam" right as class ends.',
   archetypes: {
-    intellect: 'Architect of the 11:58 PM Corrupted PDF',
-    artistry: 'Harbinger of the Broken Projector',
-    ambition: 'Overlord of Parking Garage Level 4',
-    empathy: 'Master of Weaponized Group Chats',
-    adaptability: 'Supreme Chaos Menace of Broward College'
+    intellect: 'Grand Overlord of the Cumulative Final',
+    artistry: 'Architect of the 90-Slide Lecture',
+    ambition: 'Supreme Warden of the 89.9% B+',
+    empathy: 'Keeper of the Locked D2L Dropbox',
+    adaptability: 'Master of the Unannounced Pop Quiz'
   }
 };
 
@@ -166,33 +166,33 @@ export const SECRET_EVIL_HOUSE = {
  * Generates an ornate heraldic SVG crest for each CA House.
  */
 export function getHouseCrestSVG(houseId, className = '') {
-  const h = houseId === 'maleficus' ? SECRET_EVIL_HOUSE : (HOUSES[houseId] || HOUSES.corvus);
+  const h = houseId === 'educators' ? SECRET_EVIL_HOUSE : (HOUSES[houseId] || HOUSES.bosses);
   const symbols = {
-    aethelis: `
+    admirals: `
       <circle cx="60" cy="64" r="24" fill="none" stroke="${h.accent}" stroke-width="2" stroke-dasharray="3 3"/>
       <circle cx="60" cy="64" r="15" fill="none" stroke="${h.primary}" stroke-width="2.2"/>
       <path d="M60 34 L65 59 L90 64 L65 69 L60 94 L55 69 L30 64 L55 59 Z" fill="${h.accent}" opacity="0.92"/>
       <circle cx="60" cy="64" r="5" fill="#120d16" stroke="${h.accent}" stroke-width="1.5"/>
     `,
-    bellatrix: `
+    loungers: `
       <path d="M40 86 C34 62, 42 42, 60 36 C78 42, 86 62, 80 86" fill="none" stroke="${h.accent}" stroke-width="2.4"/>
       <path d="M46 84 L74 84 M51 48 L51 82 M60 44 L60 82 M69 48 L69 82" stroke="${h.accent}" stroke-width="1.8" stroke-linecap="round"/>
       <path d="M60 28 L64 38 L74 38 L66 44 L69 54 L60 48 L51 54 L54 44 L46 38 L56 38 Z" fill="${h.primary}" stroke="${h.accent}" stroke-width="1.2"/>
     `,
-    corvus: `
+    bosses: `
       <path d="M36 46 L46 36 L60 44 L74 36 L84 46 L78 58 L42 58 Z" fill="${h.accent}" opacity="0.92"/>
       <path d="M42 66 L78 88 M78 66 L42 88" stroke="${h.accent}" stroke-width="2.6" stroke-linecap="round"/>
       <circle cx="42" cy="66" r="5" fill="none" stroke="${h.primary}" stroke-width="2.2"/>
       <circle cx="78" cy="66" r="5" fill="none" stroke="${h.primary}" stroke-width="2.2"/>
       <circle cx="60" cy="77" r="6" fill="${h.primary}" stroke="${h.accent}" stroke-width="1.5"/>
     `,
-    vespera: `
+    simps: `
       <path d="M60 34 L72 48 L72 78 L60 90 L48 78 L48 48 Z" fill="none" stroke="${h.accent}" stroke-width="2.2"/>
       <path d="M60 46 C66 56, 66 68, 60 76 C54 68, 54 56, 60 46 Z" fill="${h.primary}" stroke="${h.accent}" stroke-width="1.3"/>
       <path d="M36 74 C38 56, 44 48, 50 44 M84 74 C82 56, 76 48, 70 44" fill="none" stroke="${h.accent}" stroke-width="2" stroke-linecap="round"/>
       <path d="M42 84 C52 92, 68 92, 78 84" fill="none" stroke="${h.primary}" stroke-width="2.2" stroke-linecap="round"/>
     `,
-    maleficus: `
+    educators: `
       <path d="M34 32 C38 48, 46 54, 60 54 C74 54, 82 48, 86 32 C84 52, 78 62, 68 64 L72 90 L60 98 L48 90 L52 64 C42 62, 36 52, 34 32 Z" fill="${h.primary}" opacity="0.92" stroke="${h.accent}" stroke-width="1.8"/>
       <path d="M48 68 L56 73 L48 76 Z M72 68 L64 73 L72 76 Z" fill="#0c0406"/>
       <path d="M54 84 L60 88 L66 84" fill="none" stroke="#0c0406" stroke-width="2.2" stroke-linecap="round"/>
@@ -212,7 +212,7 @@ export function getHouseCrestSVG(houseId, className = '') {
             fill="url(#shield-${houseId})" stroke="${h.accent}" stroke-width="3"/>
       <path d="M21 20 L60 12 L99 20 L99 70 C99 95, 80 111, 60 120 C40 111, 21 95, 21 70 Z"
             fill="none" stroke="${h.primary}" stroke-width="1.4" opacity="0.75"/>
-      ${symbols[houseId] || symbols.corvus}
+      ${symbols[houseId] || symbols.bosses}
     </svg>
   `;
 }
@@ -232,14 +232,14 @@ export const QUESTIONS = [
         lead: 'Dawn',
         sub: '8:00 AM sunrise over Davie',
         image: 'assets/art/q1_dawn.jpg',
-        houses: { corvus: 2, vespera: 2 },
+        houses: { bosses: 2, simps: 2 },
         traits: { ambition: 2, empathy: 2 }
       },
       {
         lead: 'Midnight',
         sub: '11:58 PM under the stars',
         image: 'assets/art/q1_midnight.jpg',
-        houses: { aethelis: 2, bellatrix: 2 },
+        houses: { admirals: 2, loungers: 2 },
         traits: { intellect: 2, artistry: 2 }
       }
     ]
@@ -251,31 +251,31 @@ export const QUESTIONS = [
     prompt: 'Follow the place that calls to you between classes.',
     options: [
       {
-        lead: 'Buehler Planetarium',
-        sub: 'Quiet dome & cosmic logic',
+        lead: 'Bldg 17 ASC & Planetarium',
+        sub: 'Whiteboards, quiet dome & pure focus',
         image: 'assets/art/q2_planetarium.jpg',
-        houses: { aethelis: 4 },
+        houses: { admirals: 4 },
         traits: { intellect: 4 }
       },
       {
-        lead: 'Bailey Hall',
-        sub: 'Velvet curtains & spotlight',
+        lead: 'Honors Lounge & Bailey Hall',
+        sub: 'Comfy couches, naps & chill vibes',
         image: 'assets/art/q2_bailey.jpg',
-        houses: { bellatrix: 4 },
+        houses: { loungers: 4 },
         traits: { artistry: 4 }
       },
       {
-        lead: 'Building 5 Council',
-        sub: 'Where leaders plot the semester',
+        lead: 'Building 5 Command',
+        sub: 'Where leaders run the semester',
         image: 'assets/art/q2_bldg5.jpg',
-        houses: { corvus: 4 },
+        houses: { bosses: 4 },
         traits: { ambition: 4 }
       },
       {
-        lead: 'Memorial Lake',
-        sub: 'Calm water & good company',
+        lead: 'Memorial Lake & Student Life',
+        sub: 'Good friends, events & free snacks',
         image: 'assets/art/q2_lake.jpg',
-        houses: { vespera: 4 },
+        houses: { simps: 4 },
         traits: { empathy: 4 }
       }
     ]
@@ -284,20 +284,20 @@ export const QUESTIONS = [
     chapter: 'Trial III',
     layout: 'split',
     title: 'Solo Grind or Study Squad?',
-    prompt: 'Finals week arrives. How do you conquer it?',
+    prompt: 'Finals week arrives. How do you survive it?',
     options: [
       {
         lead: 'Solo Sanctuary',
-        sub: 'Headphones on, locked in',
+        sub: 'Headphones on, do not disturb',
         image: 'assets/art/q3_solo.jpg',
-        houses: { aethelis: 2, bellatrix: 2 },
+        houses: { admirals: 2, loungers: 2 },
         traits: { intellect: 2, artistry: 2 }
       },
       {
         lead: 'Study Circle',
         sub: 'Whiteboards & late-night laughs',
         image: 'assets/art/q3_squad.jpg',
-        houses: { vespera: 2, corvus: 2 },
+        houses: { simps: 2, bosses: 2 },
         traits: { empathy: 2, ambition: 2 }
       }
     ]
@@ -310,30 +310,30 @@ export const QUESTIONS = [
     options: [
       {
         lead: 'Brass Astrolabe',
-        sub: 'Precision & hidden patterns',
+        sub: 'Precision & hidden formulas',
         image: 'assets/art/q4_astrolabe.jpg',
-        houses: { aethelis: 4 },
+        houses: { admirals: 4 },
         traits: { intellect: 3, adaptability: 1 }
       },
       {
         lead: 'Crimson Journal',
-        sub: 'Untold stories & gold ink',
+        sub: 'Daydreams, doodles & zero stress',
         image: 'assets/art/q4_journal.jpg',
-        houses: { bellatrix: 4 },
-        traits: { artistry: 3, empathy: 1 }
+        houses: { loungers: 4 },
+        traits: { artistry: 3, adaptability: 1 }
       },
       {
         lead: 'Crossed Gold Keys',
         sub: 'Ambition & unlocked doors',
         image: 'assets/art/q4_keys.jpg',
-        houses: { corvus: 4 },
+        houses: { bosses: 4 },
         traits: { ambition: 3, adaptability: 1 }
       },
       {
         lead: 'Emerald Lantern',
-        sub: 'Warmth in any storm',
+        sub: 'Warmth for everyone around you',
         image: 'assets/art/q4_lantern.jpg',
-        houses: { vespera: 4 },
+        houses: { simps: 4 },
         traits: { empathy: 3, adaptability: 1 }
       }
     ]
@@ -346,16 +346,16 @@ export const QUESTIONS = [
     options: [
       {
         lead: 'Wait in the Archway',
-        sub: 'Read the radar & time the lull',
+        sub: 'Check radar & stay dry (and comfy)',
         image: 'assets/art/q5_radar.jpg',
-        houses: { aethelis: 2, vespera: 2 },
+        houses: { admirals: 2, loungers: 2 },
         traits: { intellect: 2, adaptability: 2 }
       },
       {
         lead: 'Sprint Through the Rain',
-        sub: 'Embrace the lightning & chaos',
+        sub: 'Lead the charge & laugh through it',
         image: 'assets/art/q5_sprint.jpg',
-        houses: { corvus: 2, bellatrix: 2 },
+        houses: { bosses: 2, simps: 2 },
         traits: { ambition: 2, adaptability: 3 }
       }
     ]
@@ -370,28 +370,28 @@ export const QUESTIONS = [
         lead: 'Astronomy & Code',
         sub: 'Decode the universe',
         image: 'assets/art/q6_stem.jpg',
-        houses: { aethelis: 4 },
+        houses: { admirals: 4 },
         traits: { intellect: 4 }
       },
       {
-        lead: 'Theatre & Film',
-        sub: 'Create something unforgettable',
+        lead: 'Film & Chill Humanities',
+        sub: 'Easy A & great aesthetics',
         image: 'assets/art/q6_arts.jpg',
-        houses: { bellatrix: 4 },
+        houses: { loungers: 4 },
         traits: { artistry: 4 }
       },
       {
         lead: 'Law & Strategy',
-        sub: 'Master the art of power',
+        sub: 'Master the art of leadership',
         image: 'assets/art/q6_strategy.jpg',
-        houses: { corvus: 4 },
+        houses: { bosses: 4 },
         traits: { ambition: 4 }
       },
       {
-        lead: 'Psych & Medicine',
-        sub: 'Heal & understand minds',
+        lead: 'Psych & Community',
+        sub: 'Connect with & lift people',
         image: 'assets/art/q6_health.jpg',
-        houses: { vespera: 4 },
+        houses: { simps: 4 },
         traits: { empathy: 4 }
       }
     ]
@@ -399,21 +399,21 @@ export const QUESTIONS = [
   {
     chapter: 'Trial VII',
     layout: 'split',
-    title: 'Masterplan or Pure Spark?',
+    title: 'Masterplan or Pure Vibe?',
     prompt: 'One final instinct before the Sorter speaks.',
     options: [
       {
         lead: 'The Masterplan',
-        sub: 'Every credit & move mapped out',
+        sub: 'Every credit & goal mapped out',
         image: 'assets/art/q7_plan.jpg',
-        houses: { aethelis: 2, corvus: 2 },
+        houses: { admirals: 2, bosses: 2 },
         traits: { intellect: 2, ambition: 2 }
       },
       {
-        lead: 'The Spark',
-        sub: 'Follow pure inspiration & heart',
+        lead: 'Pure Vibe',
+        sub: 'Go with the flow & enjoy the ride',
         image: 'assets/art/q7_spark.jpg',
-        houses: { bellatrix: 2, vespera: 2 },
+        houses: { loungers: 2, simps: 2 },
         traits: { artistry: 2, empathy: 2 }
       }
     ]

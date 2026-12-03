@@ -333,7 +333,7 @@ function goBackQuestion() {
    Scoring Engine
    ========================================================================== */
 function computeSortingResult() {
-  const houseScores = { aethelis: 0, bellatrix: 0, corvus: 0, vespera: 0 };
+  const houseScores = { admirals: 0, loungers: 0, bosses: 0, simps: 0 };
   const traitScores = { intellect: 0, artistry: 0, ambition: 0, empathy: 0, adaptability: 0 };
 
   state.answers.forEach((optIdx, qIdx) => {
@@ -378,7 +378,7 @@ function computeSortingResult() {
       house: evilHouse,
       isEvil: true,
       rankedHouses: [
-        { id: 'maleficus', score: 100, pct: 100 },
+        { id: 'educators', score: 100, pct: 100 },
         ...rankedHouses.map((h) => ({ ...h, pct: 0 }))
       ],
       runnerUp: HOUSES[winner.id],
@@ -436,7 +436,7 @@ async function runSortingCeremony() {
   const campusPlace = result.campus === 'north' ? 'Building 47' : 'Building 5';
   const traitPhrases = {
     intellect: 'a razor-sharp analytical mind',
-    artistry: 'an unmistakable creative spark',
+    artistry: 'an unmatched mastery of chill vibes',
     ambition: 'a bold streak of campus leadership',
     empathy: 'a rare and steady devotion to your people',
     adaptability: 'cool nerves when the 11:59 PM clock is ticking'
@@ -446,8 +446,8 @@ async function runSortingCeremony() {
     ? [
         `Ah… ${result.studentName}. Let us see what ${campusPlace} has awakened in you…`,
         `Wait… why is the candle flame turning crimson?`,
-        `No… the four Houses are refusing to claim you. Such pure, unfiltered campus menace…`,
-        `There is only one forbidden place left… HOUSE MALEFICUS!`
+        `No… none of the student Houses will claim you. I sense 8:00 AM pop quizzes and zero extra credit…`,
+        `There is only one forbidden place left… THE EVIL EDUCATORS!`
       ]
     : [
         `Ah… ${result.studentName}. Let us see what ${campusPlace} has awakened in you…`,
@@ -464,7 +464,7 @@ async function runSortingCeremony() {
   for (let i = 0; i < lines.length; i++) {
     if (i === 2) {
       els.ceremonyStatus.textContent = result.isEvil
-        ? 'Warning: Forbidden Resonance Detected…'
+        ? 'Warning: Forbidden Faculty Resonance Detected…'
         : 'Weighing the Four Orders…';
     }
     if (i === 3) els.ceremonyStatus.textContent = 'The Sorter Has Spoken';
@@ -518,12 +518,12 @@ function revealResult(result) {
   // Populate House Affinity Bars
   els.affinityList.innerHTML = rankedHouses
     .map((item) => {
-      const h = item.id === 'maleficus' ? SECRET_EVIL_HOUSE : HOUSES[item.id];
+      const h = item.id === 'educators' ? SECRET_EVIL_HOUSE : HOUSES[item.id];
       return `
         <div class="affinity-item">
           <div class="affinity-row">
             <span class="affinity-house">${h.name}</span>
-            <span class="affinity-pct">${isEvil && item.id !== 'maleficus' ? '0% (Rejected)' : `${item.pct}%`}</span>
+            <span class="affinity-pct">${isEvil && item.id !== 'educators' ? '0% (Rejected)' : `${item.pct}%`}</span>
           </div>
           <div class="affinity-track">
             <div class="affinity-fill" data-width="${item.pct}" style="background: linear-gradient(90deg, ${h.primary}, ${h.accent});"></div>

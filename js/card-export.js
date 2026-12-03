@@ -63,7 +63,7 @@ function drawHouseEmblem(ctx, house, cx, cy) {
   ctx.fillStyle = house.accent;
   ctx.lineWidth = 3;
 
-  if (house.id === 'aethelis') {
+  if (house.id === 'admirals') {
     ctx.beginPath();
     ctx.arc(cx, cy - 4, 34, 0, Math.PI * 2);
     ctx.stroke();
@@ -78,7 +78,7 @@ function drawHouseEmblem(ctx, house, cx, cy) {
     }
     ctx.closePath();
     ctx.fill();
-  } else if (house.id === 'bellatrix') {
+  } else if (house.id === 'loungers') {
     // Lyre + Star
     ctx.beginPath();
     ctx.arc(cx, cy + 4, 32, Math.PI * 0.85, Math.PI * 0.15, false);
@@ -93,7 +93,7 @@ function drawHouseEmblem(ctx, house, cx, cy) {
     ctx.beginPath();
     ctx.arc(cx, cy - 36, 12, 0, Math.PI * 2);
     ctx.fill();
-  } else if (house.id === 'corvus') {
+  } else if (house.id === 'bosses') {
     // Crown + Crossed Keys
     ctx.beginPath();
     ctx.moveTo(cx - 36, cy - 18);
@@ -111,7 +111,7 @@ function drawHouseEmblem(ctx, house, cx, cy) {
     ctx.moveTo(cx + 28, cy + 4);
     ctx.lineTo(cx - 28, cy + 40);
     ctx.stroke();
-  } else if (house.id === 'maleficus') {
+  } else if (house.id === 'educators') {
     // Wicked horned sigil
     ctx.fillStyle = house.primary;
     ctx.beginPath();
@@ -160,8 +160,8 @@ export function renderIDCard(canvas, payload) {
 
   // 1. Rich obsidian + house atmospheric gradient
   const bg = ctx.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, house.id === 'maleficus' ? '#160407' : '#130d18');
-  bg.addColorStop(0.55, house.id === 'maleficus' ? '#24070d' : '#1c1322');
+  bg.addColorStop(0, house.id === 'educators' ? '#160407' : '#130d18');
+  bg.addColorStop(0.55, house.id === 'educators' ? '#24070d' : '#1c1322');
   bg.addColorStop(1, '#0c090e');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
@@ -199,7 +199,7 @@ export function renderIDCard(canvas, payload) {
   ctx.font = '600 18px "Cinzel", Georgia, serif';
   ctx.textAlign = 'left';
   ctx.fillText(
-    house.id === 'maleficus'
+    house.id === 'educators'
       ? 'THE COLLEGE ACADEMY AT BROWARD COLLEGE  •  FORBIDDEN REGISTRY'
       : 'THE COLLEGE ACADEMY AT BROWARD COLLEGE  •  OFFICIAL HOUSE REGISTRY',
     72,
@@ -236,7 +236,7 @@ export function renderIDCard(canvas, payload) {
   ctx.save();
   ctx.beginPath();
   ctx.arc(226, 566, 46, 0, Math.PI * 2);
-  ctx.fillStyle = house.id === 'maleficus' ? 'rgba(230, 25, 46, 0.16)' : 'rgba(216, 179, 106, 0.12)';
+  ctx.fillStyle = house.id === 'educators' ? 'rgba(230, 25, 46, 0.16)' : 'rgba(216, 179, 106, 0.12)';
   ctx.fill();
   ctx.lineWidth = 2;
   ctx.strokeStyle = house.accent;
@@ -248,9 +248,9 @@ export function renderIDCard(canvas, payload) {
   ctx.setLineDash([]);
   ctx.fillStyle = house.accent;
   ctx.font = '700 13px "Cinzel", Georgia, serif';
-  ctx.fillText(house.id === 'maleficus' ? 'FORBIDDEN' : 'CA SORTER', 226, 562);
+  ctx.fillText(house.id === 'educators' ? 'FORBIDDEN' : 'CA SORTER', 226, 562);
   ctx.font = '600 11px "Cinzel", Georgia, serif';
-  ctx.fillText(house.id === 'maleficus' ? 'ORDER V' : 'EST. 2002', 226, 580);
+  ctx.fillText(house.id === 'educators' ? 'FACULTY' : 'EST. 2002', 226, 580);
   ctx.restore();
 
   // Vertical divider
