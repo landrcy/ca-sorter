@@ -146,6 +146,39 @@ class CAAudioEngine {
       }, i * 75);
     });
   }
+
+  playEvilRevealFanfare() {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+
+    const t = ctx.currentTime;
+    // Deep ominous villain bass hit
+    const sub = ctx.createOscillator();
+    const filter = ctx.createBiquadFilter();
+    const gain = ctx.createGain();
+    sub.type = 'sawtooth';
+    sub.frequency.setValueAtTime(73.42, t); // D2
+    sub.frequency.exponentialRampToValueAtTime(69.3, t + 1.8);
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(480, t);
+    filter.frequency.exponentialRampToValueAtTime(140, t + 1.8);
+    gain.gain.setValueAtTime(0.001, t);
+    gain.gain.linearRampToValueAtTime(0.14, t + 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 2.0);
+    sub.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    sub.start(t);
+    sub.stop(t + 2.05);
+
+    // Diminished / tritone dark chime cascade
+    const evilChord = [293.66, 349.23, 415.3, 554.37, 622.25];
+    evilChord.forEach((freq, i) => {
+      setTimeout(() => {
+        this.playChime(freq, 1.6, 0.075);
+      }, i * 90);
+    });
+  }
 }
 
 export const caAudio = new CAAudioEngine();

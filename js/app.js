@@ -2,7 +2,7 @@
    THE CA SORTER — Main Application Controller
    ========================================================================== */
 
-import { HOUSES, QUESTIONS, getHouseCrestSVG } from './data.js';
+import { HOUSES, SECRET_EVIL_HOUSE, QUESTIONS, getHouseCrestSVG } from './data.js';
 import { caAudio } from './audio.js';
 import { initParticles } from './particles.js';
 import { renderIDCard, downloadIDCardPNG } from './card-export.js';
@@ -14,7 +14,8 @@ const state = {
   currentQ: 0,
   answers: [], // array of chosen option indices
   lastResult: null,
-  isAdvancing: false
+  isAdvancing: false,
+  secretEvilArmed: false
 };
 
 // DOM References
@@ -308,6 +309,27 @@ function computeSortingResult() {
   });
 
   const topTrait = Object.entries(traitScores).sort((a, b) => b[1] - a[1])[0][0];
+
+  if (state.secretEvilArmed) {
+    const evilHouse = SECRET_EVIL_HOUSE;
+    return {
+      studentName: state.studentName,
+      campus: state.campus,
+      house: evilHouse,
+      isEvil: true,
+      rankedHouses: [
+        { id: 'maleficus', score: 100, pct: 100 },
+        ...rankedHouses.map((h) => ({ ...h, pct: 0 }))
+      ],
+      runnerUp: HOUSES[winner.id],
+      runnerUpName: HOUSES[winner.id].name,
+      isHatstall: false,
+      traits: normalizedTraits,
+      topTrait,
+      archetypeTitle: evilHouse.archetypes[topTrait] || evilHouse.order
+    };
+  }
+
   const house = HOUSES[winner.id];
   const archetypeTitle = house.archetypes[topTrait] || house.order;
 
@@ -315,6 +337,7 @@ function computeSortingResult() {
     studentName: state.studentName,
     campus: state.campus,
     house,
+    isEvil: false,
     rankedHouses,
     runnerUp: HOUSES[runnerUp.id],
     runnerUpName: HOUSES[runnerUp.id].name,
@@ -359,20 +382,31 @@ async function runSortingCeremony() {
     adaptability: 'cool nerves when the 11:59 PM clock is ticking'
   };
 
-  const lines = [
-    `Ah… ${result.studentName}. Let us see what ${campusPlace} has awakened in you…`,
-    `Intriguing. I sense ${traitPhrases[result.topTrait]}…`,
-    result.isHatstall
-      ? `A rare Hatstall! Both ${result.house.name} and ${result.runnerUp.name} call your name…`
-      : `Yes… the resonance is unmistakable. I know exactly where you belong.`,
-    `Better be… ${result.house.name.toUpperCase()}!`
-  ];
+  const lines = result.isEvil
+    ? [
+        `Ah… ${result.studentName}. Let us see what ${campusPlace} has awakened in you…`,
+        `Wait… why is the candle flame turning crimson?`,
+        `No… the four Houses are refusing to claim you. Such pure, unfiltered campus menace…`,
+        `There is only one forbidden place left… HOUSE MALEFICUS!`
+      ]
+    : [
+        `Ah… ${result.studentName}. Let us see what ${campusPlace} has awakened in you…`,
+        `Intriguing. I sense ${traitPhrases[result.topTrait]}…`,
+        result.isHatstall
+          ? `A rare Hatstall! Both ${result.house.name} and ${result.runnerUp.name} call your name…`
+          : `Yes… the resonance is unmistakable. I know exactly where you belong.`,
+        `Better be… ${result.house.name.toUpperCase()}!`
+      ];
 
   els.ceremonyStatus.textContent = 'Reading Your Scholar Signature…';
   await new Promise((r) => setTimeout(r, 420));
 
   for (let i = 0; i < lines.length; i++) {
-    if (i === 2) els.ceremonyStatus.textContent = 'Weighing the Four Orders…';
+    if (i === 2) {
+      els.ceremonyStatus.textContent = result.isEvil
+        ? 'Warning: Forbidden Resonance Detected…'
+        : 'Weighing the Four Orders…';
+    }
     if (i === 3) els.ceremonyStatus.textContent = 'The Sorter Has Spoken';
     await typeText(els.ceremonyMonologue, lines[i], i === 3 ? 38 : 26);
     await new Promise((r) => setTimeout(r, i === 3 ? 650 : 620));
@@ -386,7 +420,7 @@ async function runSortingCeremony() {
    Result View, SVG Radar Chart & ID Card
    ========================================================================== */
 function revealResult(result) {
-  const { house, studentName, campus, rankedHouses, isHatstall, runnerUp, traits, archetypeTitle } = result;
+  const { house, isEvil, studentName, campus, rankedHouses, isHatstall, runnerUp, traits, archetypeTitle } = result;
 
   // Apply house color theme dynamically
   document.documentElement.style.setProperty('--house-primary', house.primary);
@@ -394,7 +428,11 @@ function revealResult(result) {
   document.documentElement.style.setProperty('--house-glow', house.glow);
 
   // Trigger dramatic particle burst + fanfare
-  caAudio.playRevealFanfare();
+  if (isEvil) {
+    caAudio.playEvilRevealFanfare();
+  } else {
+    caAudio.playRevealFanfare();
+  }
   particles.triggerBurst(house.particleColors);
 
   // Populate Hero
@@ -405,23 +443,27 @@ function revealResult(result) {
   els.revealMotto.textContent = `“${house.motto}” — ${house.mottoTranslation}`;
   els.revealLore.textContent = house.lore;
 
-  els.hatstallWrap.innerHTML = isHatstall
-    ? `<div class="hatstall-banner">✦ Rare Hatstall · Nearly tied with ${runnerUp.name}</div>`
-    : '';
+  if (isEvil) {
+    els.hatstallWrap.innerHTML = `<div class="hatstall-banner" style="border-color: #e6192e; color: #ff8c75; background: rgba(230,25,46,0.14);">⚠ Forbidden Fifth Order · Unlisted in the CA Handbook</div>`;
+  } else {
+    els.hatstallWrap.innerHTML = isHatstall
+      ? `<div class="hatstall-banner">✦ Rare Hatstall · Nearly tied with ${runnerUp.name}</div>`
+      : '';
+  }
 
   // Populate Trait Radar & Archetype
   renderTraitRadar(traits, house);
   els.archetypeBadge.textContent = `Title: ${archetypeTitle}`;
 
-  // Populate 4-House Affinity Bars
+  // Populate House Affinity Bars
   els.affinityList.innerHTML = rankedHouses
     .map((item) => {
-      const h = HOUSES[item.id];
+      const h = item.id === 'maleficus' ? SECRET_EVIL_HOUSE : HOUSES[item.id];
       return `
         <div class="affinity-item">
           <div class="affinity-row">
             <span class="affinity-house">${h.name}</span>
-            <span class="affinity-pct">${item.pct}%</span>
+            <span class="affinity-pct">${isEvil && item.id !== 'maleficus' ? '0% (Rejected)' : `${item.pct}%`}</span>
           </div>
           <div class="affinity-track">
             <div class="affinity-fill" data-width="${item.pct}" style="background: linear-gradient(90deg, ${h.primary}, ${h.accent});"></div>
@@ -558,6 +600,7 @@ function bindEvents() {
   });
 
   els.btnHome.addEventListener('click', () => {
+    state.secretEvilArmed = false;
     caAudio.playHover();
     switchView('landing');
   });
@@ -603,20 +646,23 @@ function bindEvents() {
   });
 
   els.btnRetake.addEventListener('click', () => {
+    state.secretEvilArmed = false;
     caAudio.playChime(440, 0.3, 0.06);
     switchView('landing');
   });
 
-  // Keyboard shortcuts during quiz & modal
+  // Global keyboard handler (silently arms secret evil house on '1' anywhere)
   window.addEventListener('keydown', (e) => {
+    if (e.key === '1' || e.code === 'Digit1' || e.code === 'Numpad1') {
+      state.secretEvilArmed = true;
+      return;
+    }
     if (e.key === 'Escape' && els.codexModal.classList.contains('is-open')) {
       closeCodex();
       return;
     }
     if (state.view === 'quiz' && !els.codexModal.classList.contains('is-open')) {
-      if (['1', '2', '3', '4'].includes(e.key)) {
-        handleOptionSelect(Number(e.key) - 1);
-      } else if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
+      if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
         goBackQuestion();
       }
     }

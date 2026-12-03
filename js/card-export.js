@@ -111,6 +111,22 @@ function drawHouseEmblem(ctx, house, cx, cy) {
     ctx.moveTo(cx + 28, cy + 4);
     ctx.lineTo(cx - 28, cy + 40);
     ctx.stroke();
+  } else if (house.id === 'maleficus') {
+    // Wicked horned sigil
+    ctx.fillStyle = house.primary;
+    ctx.beginPath();
+    ctx.moveTo(cx - 38, cy - 42);
+    ctx.quadraticCurveTo(cx - 28, cy - 12, cx, cy - 10);
+    ctx.quadraticCurveTo(cx + 28, cy - 12, cx + 38, cy - 42);
+    ctx.quadraticCurveTo(cx + 34, cy + 4, cx + 16, cy + 12);
+    ctx.lineTo(cx + 20, cy + 44);
+    ctx.lineTo(cx, cy + 56);
+    ctx.lineTo(cx - 20, cy + 44);
+    ctx.lineTo(cx - 16, cy + 12);
+    ctx.quadraticCurveTo(cx - 34, cy + 4, cx - 38, cy - 42);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
   } else {
     // Lantern Flame
     ctx.beginPath();
@@ -144,8 +160,8 @@ export function renderIDCard(canvas, payload) {
 
   // 1. Rich obsidian + house atmospheric gradient
   const bg = ctx.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, '#130d18');
-  bg.addColorStop(0.55, '#1c1322');
+  bg.addColorStop(0, house.id === 'maleficus' ? '#160407' : '#130d18');
+  bg.addColorStop(0.55, house.id === 'maleficus' ? '#24070d' : '#1c1322');
   bg.addColorStop(1, '#0c090e');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
@@ -182,7 +198,13 @@ export function renderIDCard(canvas, payload) {
   ctx.fillStyle = house.accent;
   ctx.font = '600 18px "Cinzel", Georgia, serif';
   ctx.textAlign = 'left';
-  ctx.fillText('THE COLLEGE ACADEMY AT BROWARD COLLEGE  •  OFFICIAL HOUSE REGISTRY', 72, 86);
+  ctx.fillText(
+    house.id === 'maleficus'
+      ? 'THE COLLEGE ACADEMY AT BROWARD COLLEGE  •  FORBIDDEN REGISTRY'
+      : 'THE COLLEGE ACADEMY AT BROWARD COLLEGE  •  OFFICIAL HOUSE REGISTRY',
+    72,
+    86
+  );
 
   ctx.textAlign = 'right';
   ctx.fillStyle = 'rgba(244, 236, 224, 0.65)';
@@ -203,7 +225,7 @@ export function renderIDCard(canvas, payload) {
 
   ctx.textAlign = 'center';
   ctx.fillStyle = house.primary;
-  ctx.font = '700 22px "Cinzel", Georgia, serif';
+  ctx.font = '700 20px "Cinzel", Georgia, serif';
   ctx.fillText(house.order.toUpperCase(), 226, 434);
 
   ctx.fillStyle = '#cbbda9';
@@ -214,7 +236,7 @@ export function renderIDCard(canvas, payload) {
   ctx.save();
   ctx.beginPath();
   ctx.arc(226, 566, 46, 0, Math.PI * 2);
-  ctx.fillStyle = 'rgba(216, 179, 106, 0.12)';
+  ctx.fillStyle = house.id === 'maleficus' ? 'rgba(230, 25, 46, 0.16)' : 'rgba(216, 179, 106, 0.12)';
   ctx.fill();
   ctx.lineWidth = 2;
   ctx.strokeStyle = house.accent;
@@ -226,9 +248,9 @@ export function renderIDCard(canvas, payload) {
   ctx.setLineDash([]);
   ctx.fillStyle = house.accent;
   ctx.font = '700 13px "Cinzel", Georgia, serif';
-  ctx.fillText('CA SORTER', 226, 562);
+  ctx.fillText(house.id === 'maleficus' ? 'FORBIDDEN' : 'CA SORTER', 226, 562);
   ctx.font = '600 11px "Cinzel", Georgia, serif';
-  ctx.fillText('EST. 2002', 226, 580);
+  ctx.fillText(house.id === 'maleficus' ? 'ORDER V' : 'EST. 2002', 226, 580);
   ctx.restore();
 
   // Vertical divider

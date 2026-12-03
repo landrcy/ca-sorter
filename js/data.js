@@ -121,11 +121,52 @@ export const HOUSES = {
   }
 };
 
+export const SECRET_EVIL_HOUSE = {
+  id: 'maleficus',
+  name: 'House Maleficus',
+  order: 'The Forbidden 11:59 PM Syndicate',
+  motto: 'Nulla Gratia, Sola Chaos',
+  mottoTranslation: 'No Mercy, Only Chaos',
+  primary: '#e6192e',
+  secondary: '#2d060b',
+  accent: '#ff6b4a',
+  glow: 'rgba(230, 25, 46, 0.45)',
+  particleColors: ['#e6192e', '#ff6b4a', '#7a0918', '#f4ece0'],
+  hqCentral: 'Parking Garage Level 4 (Bldg 108) & Unmarked Corridor Behind Bldg 5',
+  hqNorth: 'Flickering Stairwell of Bldg 47 & Haunted Vending Alcove',
+  hqNote: 'Where unsubmitted D2L drafts vanish, Expo markers mysteriously dry out, and chaos is plotted in hushed whispers.',
+  lore: 'The Sorter visibly recoiled the moment it read your mind. You were never meant for Aethelis, Bellatrix, Corvus, or Vespera — you belong to the forbidden fifth order that College Academy administration refuses to print in the handbook. You are the menace who hits "Reply All" on a campus-wide email, uploads corrupted PDFs at 11:58:59 PM to buy fourteen extra hours, treats the 2.5 GPA floor like a limbo bar, and makes even the Broward College geese cross the sidewalk when you approach Memorial Lake.',
+  courses: [
+    'EVL 2001 · Applied Chaos Theory',
+    'D2L 1159 · Corrupted File Forgery',
+    'ENC 666 · Weaponized Reply-All',
+    'LAW 2400 · Syllabus Loophole Exploitation',
+    'PSY 2999 · Group Project Sabotage'
+  ],
+  clubs: [
+    'Unsanctioned Parking Garage Council',
+    'Anti-Honors Society',
+    'Midnight Fire-Alarm Guild',
+    'Campus Goose Syndicate'
+  ],
+  studyTwin: 'None (Everyone left the group chat)',
+  studyTwinReason: 'Even your closest allies mysteriously "forgot" to share the Google Doc with you.',
+  rival: 'Academic Integrity & Building 5 Admin',
+  rivalReason: 'They have a thick manila folder with your name on it and zero proof… yet.',
+  archetypes: {
+    intellect: 'Architect of the 11:58 PM Corrupted PDF',
+    artistry: 'Harbinger of the Broken Projector',
+    ambition: 'Overlord of Parking Garage Level 4',
+    empathy: 'Master of Weaponized Group Chats',
+    adaptability: 'Supreme Chaos Menace of Broward College'
+  }
+};
+
 /**
  * Generates an ornate heraldic SVG crest for each CA House.
  */
 export function getHouseCrestSVG(houseId, className = '') {
-  const h = HOUSES[houseId] || HOUSES.corvus;
+  const h = houseId === 'maleficus' ? SECRET_EVIL_HOUSE : (HOUSES[houseId] || HOUSES.corvus);
   const symbols = {
     aethelis: `
       <circle cx="60" cy="64" r="24" fill="none" stroke="${h.accent}" stroke-width="2" stroke-dasharray="3 3"/>
@@ -150,6 +191,12 @@ export function getHouseCrestSVG(houseId, className = '') {
       <path d="M60 46 C66 56, 66 68, 60 76 C54 68, 54 56, 60 46 Z" fill="${h.primary}" stroke="${h.accent}" stroke-width="1.3"/>
       <path d="M36 74 C38 56, 44 48, 50 44 M84 74 C82 56, 76 48, 70 44" fill="none" stroke="${h.accent}" stroke-width="2" stroke-linecap="round"/>
       <path d="M42 84 C52 92, 68 92, 78 84" fill="none" stroke="${h.primary}" stroke-width="2.2" stroke-linecap="round"/>
+    `,
+    maleficus: `
+      <path d="M34 32 C38 48, 46 54, 60 54 C74 54, 82 48, 86 32 C84 52, 78 62, 68 64 L72 90 L60 98 L48 90 L52 64 C42 62, 36 52, 34 32 Z" fill="${h.primary}" opacity="0.92" stroke="${h.accent}" stroke-width="1.8"/>
+      <path d="M48 68 L56 73 L48 76 Z M72 68 L64 73 L72 76 Z" fill="#0c0406"/>
+      <path d="M54 84 L60 88 L66 84" fill="none" stroke="#0c0406" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M44 38 L60 24 L76 38" fill="none" stroke="${h.accent}" stroke-width="2" stroke-linecap="round"/>
     `
   };
 
