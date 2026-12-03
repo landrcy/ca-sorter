@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The CA Sorter — The College Academy at Broward College</title>
+  <meta name="description" content="Discover your enchanted House at The College Academy at Broward College. Answer 12 detailed CA@BC scenarios, witness the Sorting Ceremony, and claim your official House Crest & ID Card." />
+
+  <!-- Google Fonts: Dark Academia Serif + Crisp UI Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="top-nav">
+    <button id="btn-home" class="brand-mark" type="button" aria-label="Return to The CA Sorter home">
+      <span class="brand-emblem">✦</span>
+      <span class="brand-text">The CA Sorter</span>
+    </button>
+
+    <div class="nav-actions">
+      <button id="btn-codex" class="nav-btn" type="button">
+        <span>◈</span>
+        <span>Codex of Houses</span>
+      </button>
+      <button id="btn-audio" class="nav-btn" type="button" aria-pressed="true" title="Toggle synthesized audio">
+        <span id="audio-icon">♪</span>
+        <span id="audio-label">Sound On</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="app-stage">
+
+    <!-- ================================================================
+         VIEW 1: LANDING
+         ================================================================ -->
+    <section id="view-landing" class="view is-active is-visible" aria-labelledby="hero-heading">
+      <div class="landing-shell">
+        <div class="hat-stage" aria-hidden="true">
+          <div class="hat-halo"></div>
+          <div class="hat-ring"></div>
+          <!-- Enchanted CA Sorting Hat SVG -->
+          <svg class="sorting-hat-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hatBodyGrad" x1="30" y1="20" x2="170" y2="175" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#352240" />
+                <stop offset="55%" stop-color="#1e1326" />
+                <stop offset="100%" stop-color="#110a16" />
+              </linearGradient>
+              <linearGradient id="ribbonGrad" x1="45" y1="120" x2="155" y2="138" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8f1d38" />
+                <stop offset="50%" stop-color="#b22d4c" />
+                <stop offset="100%" stop-color="#5d1a4b" />
+              </linearGradient>
+              <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f2d694" />
+                <stop offset="100%" stop-color="#b98d3e" />
+              </linearGradient>
+            </defs>
+            <!-- Brim Shadow -->
+            <ellipse cx="100" cy="156" rx="82" ry="22" fill="#09060b" opacity="0.65" />
+            <!-- Hat Brim -->
+            <path d="M16 146 C36 128, 164 128, 184 146 C192 154, 152 170, 100 170 C48 170, 8 154, 16 146 Z"
+                  fill="url(#hatBodyGrad)" stroke="url(#goldTrim)" stroke-width="2.4" />
+            <!-- Hat Cone (Articulated Dark Academia Bent Tip) -->
+            <path d="M46 138 C52 96, 66 54, 98 22 C110 10, 128 24, 122 38 C118 48, 134 58, 140 84 C146 106, 150 124, 154 138 Z"
+                  fill="url(#hatBodyGrad)" stroke="url(#goldTrim)" stroke-width="2.4" stroke-linejoin="round" />
+            <!-- Expressive Hat Fold / Brow Crease -->
+            <path d="M72 86 C90 96, 114 96, 132 84" stroke="#d8b36a" stroke-width="1.6" stroke-linecap="round" opacity="0.55" />
+            <path d="M66 104 C88 112, 116 112, 138 102" stroke="#d8b36a" stroke-width="1.3" stroke-linecap="round" opacity="0.35" />
+            <!-- CA Purple & Crimson Ribbon Band -->
+            <path d="M48 127 C76 138, 124 138, 152 127 L156 141 C124 152, 76 152, 44 141 Z"
+                  fill="url(#ribbonGrad)" stroke="url(#goldTrim)" stroke-width="1.8" />
+            <!-- Antique Gold Buckle -->
+            <rect x="88" y="129" width="24" height="19" rx="4" fill="#180f1e" stroke="url(#goldTrim)" stroke-width="2.6" />
+            <circle cx="100" cy="138.5" r="3.5" fill="#f0d394" />
+            <!-- Enchanted Star Spark at Hat Tip -->
+            <path d="M126 16 L128.5 23.5 L136 26 L128.5 28.5 L126 36 L123.5 28.5 L116 26 L123.5 23.5 Z" fill="#f0d394" />
+          </svg>
+        </div>
+
+        <p class="eyebrow">The College Academy at Broward College · Est. 2002</p>
+        <h1 id="hero-heading" class="hero-title">The CA Sorter</h1>
+        <p class="hero-subtitle">
+          Twelve campus trials. Four ancient orders of Building 5 &amp; Building 47.
+          Step forward, scholar, and let the Sorter read the rhythm of your ambition.
+        </p>
+
+        <!-- Scholar Intake Panel -->
+        <div class="ornate-panel intake-card">
+          <span class="corner-flourish tl" aria-hidden="true"></span>
+          <span class="corner-flourish tr" aria-hidden="true"></span>
+          <span class="corner-flourish bl" aria-hidden="true"></span>
+          <span class="corner-flourish br" aria-hidden="true"></span>
+
+          <form id="intake-form" autocomplete="off">
+            <div class="intake-grid">
+              <div class="field-group">
+                <label class="field-label" for="student-name">Scholar Name</label>
+                <input id="student-name" class="field-input" type="text" maxlength="28" placeholder="e.g., Jordan Alvarez" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="student-campus">Home Campus</label>
+                <select id="student-campus" class="field-select">
+                  <option value="central">Central Campus · Bldg 5</option>
+                  <option value="north">North Campus · Bldg 47</option>
+                </select>
+              </div>
+            </div>
+            <button id="btn-start" class="btn-ceremony" type="submit">
+              <span>Begin the Sorting</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- 4 Houses Preview Medallions -->
+        <p class="houses-preview-label">The Four Orders of College Academy</p>
+        <div id="landing-houses-grid" class="houses-preview-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 2: QUIZ (12 DETAILED CA@BC SCENARIOS)
+         ================================================================ -->
+    <section id="view-quiz" class="view" aria-live="polite">
+      <div class="quiz-shell">
+        <div id="constellation-bar" class="constellation-bar" aria-label="Sorting progress">
+          <div class="constellation-track">
+            <div id="constellation-fill" class="constellation-fill"></div>
+          </div>
+        </div>
+
+        <article id="question-panel" class="ornate-panel question-panel">
+          <span class="corner-flourish tl" aria-hidden="true"></span>
+          <span class="corner-flourish tr" aria-hidden="true"></span>
+          <span class="corner-flourish bl" aria-hidden="true"></span>
+          <span class="corner-flourish br" aria-hidden="true"></span>
+
+          <div class="question-header">
+            <span id="q-chapter" class="chapter-tag">Chapter I</span>
+            <span id="q-location" class="location-tag">myBC Registration</span>
+          </div>
+
+          <h2 id="q-title" class="question-title"></h2>
+          <p id="q-scenario" class="question-scenario"></p>
+
+          <div id="options-list" class="options-list" role="radiogroup" aria-label="Answer choices"></div>
+
+          <div class="quiz-footer">
+            <button id="btn-back" class="btn-back" type="button" disabled>
+              <span aria-hidden="true">←</span>
+              <span>Previous Trial</span>
+            </button>
+            <span class="quiz-hint">Tip: Press 1–4 to choose</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 3: DRAMATIC SORTING CEREMONY
+         ================================================================ -->
+    <section id="view-ceremony" class="view" aria-live="assertive">
+      <div class="ceremony-shell">
+        <div class="arcane-chamber" aria-hidden="true">
+          <div class="arcane-ring r1"></div>
+          <div class="arcane-ring r2"></div>
+          <div class="arcane-ring r3"></div>
+          <svg class="ceremony-hat" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="100" cy="156" rx="82" ry="22" fill="#09060b" opacity="0.65" />
+            <path d="M16 146 C36 128, 164 128, 184 146 C192 154, 152 170, 100 170 C48 170, 8 154, 16 146 Z"
+                  fill="#23162d" stroke="#e6be78" stroke-width="2.5" />
+            <path d="M46 138 C52 96, 66 54, 98 22 C110 10, 128 24, 122 38 C118 48, 134 58, 140 84 C146 106, 150 124, 154 138 Z"
+                  fill="#23162d" stroke="#e6be78" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M48 127 C76 138, 124 138, 152 127 L156 141 C124 152, 76 152, 44 141 Z"
+                  fill="#9e203e" stroke="#e6be78" stroke-width="1.8" />
+            <rect x="88" y="129" width="24" height="19" rx="4" fill="#180f1e" stroke="#f0d394" stroke-width="2.6" />
+            <circle cx="100" cy="138.5" r="4" fill="#f0d394" />
+            <path d="M126 16 L128.5 23.5 L136 26 L128.5 28.5 L126 36 L123.5 28.5 L116 26 L123.5 23.5 Z" fill="#f0d394" />
+          </svg>
+        </div>
+
+        <p id="ceremony-status" class="ceremony-status">Reading Your Scholar Signature…</p>
+        <p id="ceremony-monologue" class="ceremony-monologue"></p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 4: HOUSE REVEAL & FULL PROFILE
+         ================================================================ -->
+    <section id="view-result" class="view" aria-labelledby="reveal-house-name">
+      <div class="result-shell">
+
+        <!-- Hero Reveal Panel -->
+        <div class="ornate-panel reveal-hero">
+          <span class="corner-flourish tl" aria-hidden="true"></span>
+          <span class="corner-flourish tr" aria-hidden="true"></span>
+          <span class="corner-flourish bl" aria-hidden="true"></span>
+          <span class="corner-flourish br" aria-hidden="true"></span>
+
+          <div id="reveal-crest-wrap" class="reveal-crest-wrap"></div>
+          <p id="reveal-student-line" class="reveal-student-line"></p>
+          <h2 id="reveal-house-name" class="reveal-house-name"></h2>
+          <p id="reveal-order-name" class="reveal-order-name"></p>
+          <p id="reveal-motto" class="reveal-motto"></p>
+          <div id="hatstall-wrap"></div>
+          <p id="reveal-lore" class="reveal-lore"></p>
+        </div>
+
+        <!-- Analytics Row: 5-Axis Radar Chart & 4-House Affinity -->
+        <div class="result-grid-2">
+          <div class="ornate-panel result-card">
+            <h3 class="section-heading">
+              <span>Scholar Trait Radar</span>
+              <span style="font-size: 0.72rem; color: var(--text-muted);">5 AXES</span>
+            </h3>
+            <div class="radar-wrap">
+              <svg id="trait-radar-svg" viewBox="0 0 320 290" aria-label="Five-axis scholar trait radar chart"></svg>
+              <p id="archetype-badge" class="archetype-badge"></p>
+            </div>
+          </div>
+
+          <div class="ornate-panel result-card">
+            <h3 class="section-heading">
+              <span>House Affinity Breakdown</span>
+              <span style="font-size: 0.72rem; color: var(--text-muted);">RESONANCE</span>
+            </h3>
+            <div id="affinity-list" class="affinity-list"></div>
+          </div>
+        </div>
+
+        <!-- CA Campus Guide Grid -->
+        <div class="campus-profile-grid">
+          <div class="ornate-panel detail-block">
+            <p class="detail-title">Campus Headquarters</p>
+            <p id="detail-hq" class="detail-value"></p>
+            <p id="detail-hq-note" class="detail-desc"></p>
+          </div>
+
+          <div class="ornate-panel detail-block">
+            <p class="detail-title">Study Twin &amp; Friendly Rival</p>
+            <p id="detail-twin" class="detail-value"></p>
+            <p id="detail-twin-note" class="detail-desc" style="margin-bottom: 0.65rem;"></p>
+            <p id="detail-rival-note" class="detail-desc"></p>
+          </div>
+
+          <div class="ornate-panel detail-block">
+            <p class="detail-title">Signature Broward College Courses</p>
+            <div id="detail-courses" class="tag-list"></div>
+          </div>
+
+          <div class="ornate-panel detail-block">
+            <p class="detail-title">Recommended CA &amp; BC Clubs</p>
+            <div id="detail-clubs" class="tag-list"></div>
+          </div>
+        </div>
+
+        <!-- Official Downloadable CA House ID Card -->
+        <div class="ornate-panel id-card-section">
+          <span class="corner-flourish tl" aria-hidden="true"></span>
+          <span class="corner-flourish tr" aria-hidden="true"></span>
+          <span class="corner-flourish bl" aria-hidden="true"></span>
+          <span class="corner-flourish br" aria-hidden="true"></span>
+
+          <p class="eyebrow" style="margin-bottom: 0.35rem;">Official Registry Artifact</p>
+          <h3 class="question-title" style="margin-bottom: 0.3rem;">Your CA House ID Card</h3>
+          <p class="detail-desc">Hover to inspect the gilded finish, then download a crisp PNG to share.</p>
+
+          <div class="id-card-preview-wrap">
+            <div id="id-card-tilt" class="id-card-canvas-frame">
+              <canvas id="id-card-preview" width="1200" height="700" aria-label="Official CA House ID Card"></canvas>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="btn-download-card" class="btn-ceremony" type="button">
+              <span>↓ Download ID Card (PNG)</span>
+            </button>
+            <button id="btn-copy-share" class="btn-secondary" type="button">
+              <span>✦ Copy Share Summary</span>
+            </button>
+            <button id="btn-retake" class="btn-secondary" type="button">
+              <span>↺ Retake Sorting</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Codex of Houses Modal -->
+  <div id="codex-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="codex-modal-title">
+    <div class="ornate-panel modal-content">
+      <div class="modal-header">
+        <h2 id="codex-modal-title" class="modal-title">Codex of the Four CA Houses</h2>
+        <button id="btn-close-codex" class="modal-close" type="button" aria-label="Close Codex">&times;</button>
+      </div>
+      <div id="codex-grid" class="codex-grid"></div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
